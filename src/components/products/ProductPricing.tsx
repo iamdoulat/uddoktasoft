@@ -21,6 +21,8 @@ export function ProductPricing({
   // Gracefully hide pricing section entirely if pricing is unavailable
   if (!plans || plans.length === 0) return null;
 
+  const hasAnnualOptions = plans.some((p) => Boolean(p.priceAnnual));
+
   return (
     <section className="bg-white/75 py-16 sm:py-20 lg:py-24 border-b border-[#E2E8E5] dark:border-white/10 dark:bg-[#09221B]/45">
       <Container>
@@ -31,41 +33,47 @@ export function ProductPricing({
         />
 
         {/* Billing Toggle */}
-        <div className="mt-8 flex items-center justify-center gap-3">
-          <span
-            className={`text-sm font-bold ${
-              !annual ? "text-[#091627] dark:text-white" : "text-[#647671] dark:text-[#88A49B]"
-            }`}
-          >
-            Monthly
-          </span>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={annual}
-            aria-label="Toggle annual billing discount"
-            onClick={() => setAnnual((prev) => !prev)}
-            className="relative inline-flex h-7 w-13 items-center rounded-full bg-[#091627] p-1 transition-all duration-200 hover:scale-105 dark:bg-[#1B4C40] cursor-pointer"
-          >
+        {hasAnnualOptions && (
+          <div className="mt-8 flex items-center justify-center gap-3">
             <span
-              className={`inline-block h-5 w-5 rounded-full bg-[#B3E719] transition-transform ${
-                annual ? "translate-x-6" : "translate-x-0"
+              className={`text-sm font-bold ${
+                !annual ? "text-[#091627] dark:text-white" : "text-[#647671] dark:text-[#88A49B]"
               }`}
-            />
-          </button>
-          <span
-            className={`text-sm font-bold ${
-              annual ? "text-[#091627] dark:text-white" : "text-[#647671] dark:text-[#88A49B]"
-            }`}
-          >
-            Annual
-          </span>
-          <span className="rounded-full bg-[#EEF8D0] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#1B4C40] dark:bg-[#B3E719]/20 dark:text-[#B3E719]">
-            SAVE ON ANNUAL
-          </span>
-        </div>
+            >
+              Monthly
+            </span>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={annual}
+              aria-label="Toggle annual billing discount"
+              onClick={() => setAnnual((prev) => !prev)}
+              className="relative inline-flex h-7 w-13 items-center rounded-full bg-[#091627] p-1 transition-all duration-200 hover:scale-105 dark:bg-[#1B4C40] cursor-pointer"
+            >
+              <span
+                className={`inline-block h-5 w-5 rounded-full bg-[#B3E719] transition-transform ${
+                  annual ? "translate-x-6" : "translate-x-0"
+                }`}
+              />
+            </button>
+            <span
+              className={`text-sm font-bold ${
+                annual ? "text-[#091627] dark:text-white" : "text-[#647671] dark:text-[#88A49B]"
+              }`}
+            >
+              Annual
+            </span>
+            <span className="rounded-full bg-[#EEF8D0] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#1B4C40] dark:bg-[#B3E719]/20 dark:text-[#B3E719]">
+              SAVE ON ANNUAL
+            </span>
+          </div>
+        )}
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div
+          className={`mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 ${
+            plans.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"
+          }`}
+        >
           {plans.map((plan) => {
             const displayPrice =
               annual && plan.priceAnnual ? plan.priceAnnual : plan.priceMonthly;

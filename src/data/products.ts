@@ -7,16 +7,16 @@ export const products: SoftwareProduct[] = [
     slug: "bipsms",
     tagline: "Every Customer Conversation, on Every Channel.",
     shortDescription:
-      "Omnichannel messaging, campaign automation, and unified customer inbox spanning WhatsApp, SMS, Email, Facebook, Instagram, Telegram, Google Business, and Website Widget.",
+      "Omnichannel messaging platform connecting SMS/MMS (Android SIM & SMPP providers), WABA, WhatsApp, Telegram, Facebook, Instagram, Threads, X, TikTok, Google Business, Email, and Website Widget—with a shared inbox, visual flows, AI assistant, and MCP.",
     fullDescription:
-      "BipSMS unifies customer conversations and outbound campaign pipelines inside a single workspace. Track delivery rates, manage contacts and teams, automate multi-channel flows, and monitor busiest engagement hours without switching between fragmented tools.",
+      "BipSMS unifies customer conversations, outbound broadcasts, automation flows, and AI assistance inside one multi-tenant workspace. Connect Android SIM devices (App v5.0.2) or external SMPP/SMS carriers, bring your own WABA access token or WhatsApp account, manage social DMs and Google Business reviews in a shared team inbox, and keep full control over your numbers, API keys, and exportable workspace data.",
     problemsSolved: [
-      "Customer inquiries scattered across WhatsApp, Messenger, Instagram, Telegram, Email, and SMS",
-      "Delayed campaign response visibility and missed unassigned conversations",
-      "Lack of unified team roles, API keys, and audit logs across messaging channels",
+      "Customer conversations fragmented across SMS, WABA, WhatsApp, Telegram, Facebook, Instagram, X, Threads, TikTok, Google Business, Email, and Website Widgets",
+      "Slow team response times without conversation ownership, private notes, SLA priorities, or automated keyword/drip flows",
+      "Platform lock-in over messaging phone numbers, API tokens, and customer conversation records",
     ],
     category: "Communication Platforms",
-    tags: ["Omnichannel", "SMS & WhatsApp", "Campaigns", "Live Inbox"],
+    tags: ["Omnichannel", "SMS & WABA", "WhatsApp", "Visual Flows", "AI & MCP", "REST API"],
     logo: "/logos/uddokta-soft-compact.png",
     thumbnail: "/products/bipsms.png",
     heroImage: "/products/bipsms.png",
@@ -25,7 +25,7 @@ export const products: SoftwareProduct[] = [
         id: "bipsms-dash",
         title: "BipSMS Omnichannel Command Workspace",
         caption:
-          "Live delivery metrics, multi-channel message volume charts, busiest hours heatmap, and quick campaign actions.",
+          "Shared inbox, multi-channel message volume, delivery telemetry, visual flows, and channel connections in one unified workspace.",
         category: "Dashboard",
         image: "/products/bipsms.png",
       },
@@ -33,159 +33,259 @@ export const products: SoftwareProduct[] = [
     features: [
       {
         icon: "MessageSquare",
-        title: "Unified Omnichannel Inbox",
+        title: "Unified Shared Team Inbox",
         description:
-          "Handle WhatsApp, Email, Facebook, Instagram, Telegram, Threads, Google Business, and Website Widget conversations in one view.",
+          "Assign conversations to teammates, hand off across teams, collaborate with private notes and mentions, and monitor SLAs across every channel in one thread.",
+      },
+      {
+        icon: "GitBranch",
+        title: "Visual Flows, Drips & A/B Campaigns",
+        description:
+          "Build automated flows on a visual canvas with keyword triggers, branches, wait steps, drip sequences, scheduled/local-time broadcasts, and A/B campaign testing.",
+      },
+      {
+        icon: "Sparkles",
+        title: "Built-In AI Teammate & MCP",
+        description:
+          "Draft one-click replies, summarize long conversation threads, translate both ways, generate flows from a sentence, and connect Claude or ChatGPT via MCP.",
+      },
+      {
+        icon: "Smartphone",
+        title: "SMS/MMS via Android & SMPP Providers",
+        description:
+          "Send SMS and MMS via SIM cards in your Android devices (BipSMS Android App v5.0.2) or route traffic through custom SMS providers, sender IDs, and SMPP carriers.",
       },
       {
         icon: "Send",
-        title: "Multi-Channel Campaigns & Flows",
+        title: "WABA, WhatsApp & Social Channels",
         description:
-          "Schedule targeted SMS and omnichannel broadcasts with automated workflow triggers and delivery logs.",
+          "Bring your own official WABA access token for templates alongside paired WhatsApp, Telegram, Facebook, Instagram, X, Threads, TikTok, Google Business, Email, and Web Widget.",
       },
       {
-        icon: "BarChart3",
-        title: "Channel Telemetry & Busiest Hours",
+        icon: "Lock",
+        title: "Own Your Numbers, Keys & Data",
         description:
-          "Monitor messages sent, failed deliveries, contact growth, and peak customer activity windows in real time.",
-      },
-      {
-        icon: "Users",
-        title: "Contacts, Groups & Team Roles",
-        description:
-          "Organize audience segments with tags and groups while assigning role-based permissions across support agents.",
-      },
-      {
-        icon: "KeyRound",
-        title: "REST API Keys & Automation",
-        description:
-          "Connect external apps and e-commerce checkouts directly to BipSMS channels using scoped API credentials.",
-      },
-      {
-        icon: "ShieldCheck",
-        title: "Activity Audit & Setup Checks",
-        description:
-          "Built-in workspace setup verification and activity logs keep every agent action accountable.",
+          "Private isolated workspaces with custom role permissions, scoped REST API tokens, signed webhooks, link tracking, and export-anytime data portability.",
       },
     ],
     modules: [
       {
-        name: "Messaging & Channels",
-        summary: "Central hub for connecting and routing every customer communication channel.",
+        name: "Omnichannel Messaging Gateways",
+        summary: "Connect every customer touchpoint—SMS, WABA, social, Email, and web chat—into a single routing layer.",
         capabilities: [
-          "WhatsApp, SMS Gateway & Email relays",
-          "Facebook, Instagram & Google Business",
-          "Telegram, Threads & Embeddable Website Widget",
+          "SMS/MMS via Android SIMs & SMPP providers",
+          "Official WABA templates & paired WhatsApp",
+          "Facebook, Instagram, Telegram, X, Threads, TikTok & Google Business",
+          "Own Email mailboxes & Embeddable Website Widget",
         ],
       },
       {
-        name: "Campaigns & Automation",
-        summary: "Visual flow builder and campaign runner with status tracking.",
+        name: "Shared Inbox & Team Collaboration",
+        summary: "Purpose-built workspace for sales, onboarding, and multi-agent support teams.",
         capabilities: [
-          "Audience segmentation by groups and tags",
-          "Automated follow-up & notification flows",
-          "Delivery rate & failure diagnostics",
+          "Conversation assignment & team handoffs",
+          "Private internal notes & @mentions",
+          "SLAs, priority queues & multi-channel thread history",
         ],
       },
       {
-        name: "Workspace Governance",
-        summary: "Enterprise controls for teams, forms, files, and API access.",
+        name: "Automation Flows, Campaigns & AI",
+        summary: "Turn inbound conversations and broadcasts into structured, intelligent workflows.",
         capabilities: [
-          "Role-based access & agent assignment",
-          "Unassigned conversation alerts",
-          "Activity log & workspace credit monitoring",
+          "Visual flow builder with triggers, branches & waits",
+          "Drip sequences, scheduled sends & local-time campaigns",
+          "AI reply drafts, thread summaries, translation & flow generation",
+          "A/B campaign testing & link tracking analytics",
+        ],
+      },
+      {
+        name: "Platform Connectors, API & MCP",
+        summary: "Connect e-commerce, CRM, billing portals, and AI clients directly to BipSMS.",
+        capabilities: [
+          "WordPress, WooCommerce & Shopify connectors",
+          "WHMCS, Perfex CRM & EmDash integrations",
+          "Scoped REST API keys & signed webhooks",
+          "MCP server support for Claude & ChatGPT",
         ],
       },
     ],
     benefits: [
       {
-        metricLabel: "Inbox Consolidation",
-        title: "One Workspace Across 8+ Channels",
+        metricLabel: "13+ Live Channels",
+        title: "Meet Customers Where They Already Are",
         description:
-          "Teams respond faster when social DMs, WhatsApp chats, and web widget inquiries land in a single queue.",
+          "Unify SMS, WABA, WhatsApp, social messages, Google reviews, Email, and live website widget chats inside one shared inbox.",
       },
       {
-        metricLabel: "Campaign Clarity",
-        title: "Real-Time Delivery Observability",
+        metricLabel: "62+ Features",
+        title: "Complete Automation & AI Suite Across 6 Areas",
         description:
-          "Spot delivery drops, unassigned threads, and peak engagement hours without manual exports.",
+          "Automate busywork with visual canvas flows, drip sequences, AI drafts, two-way translation, and Claude/ChatGPT MCP integration.",
       },
       {
-        metricLabel: "API Ready",
-        title: "Developer-Friendly Automation",
+        metricLabel: "100% Ownership",
+        title: "Your Numbers, Your Keys, Your Data",
         description:
-          "Trigger transactional alerts and OTP notifications cleanly via scoped API keys.",
+          "Operate private isolated workspaces using your own messaging connections and download your contacts and threads anytime.",
       },
     ],
     howItWorks: [
       {
         step: "01",
-        title: "Connect Channels",
+        title: "Connect Channels & Gateways",
         description:
-          "Link your WhatsApp, SMS gateway, email, social pages, and website chat widget.",
+          "Pair an Android SIM phone or SMS/SMPP provider, connect your WABA token or WhatsApp number, and authorize social, Email, or Website Widget channels.",
       },
       {
         step: "02",
-        title: "Organize Teams & Contacts",
+        title: "Organize Teams, Segments & Flows",
         description:
-          "Import customer contacts, define groups and tags, and assign agent roles.",
+          "Invite team members with role permissions, organize contacts with tags and groups, and build visual reply flows or AI-assisted templates.",
       },
       {
         step: "03",
-        title: "Launch Flows & Track Results",
+        title: "Launch Campaigns, Inbox & API Automation",
         description:
-          "Run automated campaigns and resolve live conversations with full analytics.",
+          "Resolve shared inbox threads against SLAs, run A/B-tested broadcasts, and automate transactional events via REST API and signed webhooks.",
       },
     ],
     securityHighlights: [
-      "Role-based workspace permissions and team access isolation",
-      "Scoped API keys with workspace-level activity audit logs",
-      "Encrypted transport and structured delivery status tracking",
+      "Private workspaces isolated per tenant—deleting a workspace cleanly removes its data",
+      "Bring-your-own WABA access tokens, SMS providers, mailboxes, and API credentials",
+      "Scoped REST API keys, signed webhook events, custom team roles, and export-anytime portability",
     ],
-    technologies: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Redis"],
+    technologies: [
+      "Laravel",
+      "React / Inertia.js",
+      "PostgreSQL / MySQL",
+      "Redis",
+      "Android App (v5.0.2)",
+      "REST API & MCP",
+    ],
     integrations: [
       {
-        name: "WhatsApp & SMS Gateways",
-        category: "Messaging",
-        description: "Two-way WhatsApp conversations and mobile SMS gateway sync.",
+        name: "WordPress, WooCommerce & Shopify",
+        category: "Commerce & CMS",
+        description: "Trigger order alerts, customer notifications, and storefront widgets seamlessly.",
       },
       {
-        name: "Meta & Google Business",
-        category: "Social Channels",
-        description: "Direct Facebook, Instagram, and Google Business messaging.",
+        name: "WHMCS, Perfex CRM & EmDash",
+        category: "Billing & CRM",
+        description: "Automate invoice reminders, support ticket updates, and CRM client messaging.",
       },
       {
-        name: "Telegram & Webhooks",
-        category: "Automation",
-        description: "Bot messaging and REST API integration for custom apps.",
+        name: "Meta, Telegram, X, Threads, TikTok & Google",
+        category: "Social & WABA",
+        description: "Official WABA templates plus social messages, comments, and Google Business reviews.",
+      },
+      {
+        name: "REST API, Signed Webhooks & MCP",
+        category: "Developer & AI",
+        description: "Scoped backend API tokens, webhook events, and MCP tools for Claude and ChatGPT.",
       },
     ],
     targetAudience: [
       "E-Commerce & Retail Support Teams",
-      "SaaS & Digital Service Businesses",
-      "Educational & Healthcare Helpdesks",
-      "Marketing & Customer Operations Teams",
+      "SaaS, Hosting & Agency Operators",
+      "Healthcare, Education & Service Helpdesks",
+      "Marketing, Growth & Developer Teams",
+    ],
+    pricing: [
+      {
+        name: "Free",
+        description: "Try the basics at no cost.",
+        priceMonthly: "$0",
+        features: [
+          "10 Contacts & 10 Channels",
+          "Owner-only workspace access",
+          "50 Outbound SMS / month",
+          "5 Monthly Credits included",
+          "AI Assist (bring your own key)",
+        ],
+        ctaLabel: "Start Free Plan",
+      },
+      {
+        name: "Starter",
+        description: "For small teams sending real volume.",
+        priceMonthly: "$5",
+        features: [
+          "5,000 Contacts & All Channels",
+          "2 Team Members included",
+          "5,000 Outbound SMS / month",
+          "100 Monthly Credits included",
+          "AI Assist (bring your own key)",
+        ],
+        ctaLabel: "Choose Starter",
+      },
+      {
+        name: "Pro",
+        description: "Everything a growing support team needs.",
+        priceMonthly: "$10",
+        highlighted: true,
+        features: [
+          "20,000 Contacts & All Channels",
+          "10 Team Members included",
+          "20,000 Outbound SMS / month",
+          "500 Monthly Credits included",
+          "AI Assist (bring your own key)",
+        ],
+        ctaLabel: "Get Pro Plan",
+      },
+      {
+        name: "Enterprise",
+        description: "Unlimited scale and long-term audit retention.",
+        priceMonthly: "$30",
+        features: [
+          "Unlimited Contacts & All Channels",
+          "Unlimited Team Members",
+          "Unlimited Outbound SMS / month",
+          "2,000 Monthly Credits included",
+          "AI Assist (bring your own key)",
+        ],
+        ctaLabel: "Go Enterprise",
+      },
     ],
     faqs: [
       {
-        question: "Which messaging channels does BipSMS support?",
+        question: "Which channels can I use?",
         answer:
-          "BipSMS supports WhatsApp, SMS, Email, Facebook, Instagram, Telegram, Threads, Google Business, and an embeddable Website Widget inside one workspace.",
+          "Connect SMS, WABA, WhatsApp, Facebook, Instagram, Telegram, Email, and Website Widget—plus supported social channels including X, Threads, TikTok, and Google Business—inside your workspace.",
       },
       {
-        question: "Can multiple support agents manage conversations simultaneously?",
+        question: "Do I need a phone?",
         answer:
-          "Yes. Workspaces support multiple members, configurable teams, role permissions, and unassigned conversation tracking.",
+          "An Android phone is only needed if you want to send SMS/MMS through your own SIM cards using the BipSMS Android App. You can also connect your own SMS providers or SMPP carriers directly.",
+      },
+      {
+        question: "How does billing work?",
+        answer:
+          "You pick a monthly plan (Free, Starter, Pro, or Enterprise), and messaging actions use included credits with transparent monthly channel and contact limits.",
+      },
+      {
+        question: "Can my team share the inbox?",
+        answer:
+          "Yes. Messenger is a shared inbox where you invite teammates, give them roles, add private notes and mentions, and assign, reply to, and resolve conversations together.",
+      },
+      {
+        question: "Can I bring my own WABA account?",
+        answer:
+          "Yes. Connect your WABA account with its access token, then manage approved templates and send from the same unified inbox.",
+      },
+      {
+        question: "Is there an API?",
+        answer:
+          "Yes. A REST API with scoped keys lets you send messages from your backend, signed webhooks notify you of events, and MCP connects your workspace to Claude and ChatGPT.",
       },
     ],
     demoUrl: "/contact?product=bipsms&intent=demo",
+    websiteUrl: "https://my.bipsms.com",
     status: "Live",
     featured: true,
     popular: true,
     accentColor: "#B3E719",
     seoTitle: "BipSMS — Every Customer Conversation, on Every Channel | Uddokta Soft",
     seoDescription:
-      "BipSMS unifies WhatsApp, SMS, Email, social channels, campaigns, and live customer conversations in one omnichannel platform.",
+      "BipSMS is an omnichannel messaging platform connecting SMS/MMS, WABA, WhatsApp, Telegram, Facebook, Instagram, Email, Website Widget, visual flows, AI, MCP, and REST API.",
     ogImage: "/products/bipsms.png",
   },
 
