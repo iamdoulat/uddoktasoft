@@ -1,10 +1,15 @@
 import { NextResponse } from "next/server";
 import {
+  createCaptchaChallenge,
+  verifyCaptchaChallenge,
+} from "@/lib/contact-captcha";
+import {
   checkRateLimit,
   dispatchFormSubmission,
   EMAIL_REGEX,
   escapeHtml,
   getClientIp,
+  subscribeToVboutForm,
 } from "@/lib/form-delivery";
 
 interface ContactRequestBody {
@@ -15,11 +20,34 @@ interface ContactRequestBody {
   selectedProduct?: unknown;
   message?: unknown;
   website_url?: unknown;
+  captchaToken?: unknown;
+  captchaAnswer?: unknown;
 }
 
 function normalizeField(value: unknown, maxLen: number): string {
   if (typeof value !== "string") return "";
   return value.trim().slice(0, maxLen);
+}
+
+export async function GET(request: Request) {
+  const clientIp = getClientIp(request);
+  const rate = checkRateLimit(`contact-challenge:${clientIp}`, 30, 5 * 60 * 1000);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: "Too many challenge requests. Please wait a moment and try again." },
+      { status: 429, headers: { "Retry-After": String(rate.retryAfterSeconds) } }
+    );
+  }
+
+  const challenge = createCaptchaChallenge();
+  return NextResponse.json(
+    { ok: true, challenge },
+    {
+      headers: {
+        "Cache-Control": "no-store, no-cache, must-revalidate",
+      },
+    }
+  );
 }
 
 export async function POST(request: Request) {
@@ -62,6 +90,8 @@ export async function POST(request: Request) {
   const topic = normalizeField(body.topic, 140) || "General Inquiry";
   const selectedProduct = normalizeField(body.selectedProduct, 100);
   const message = normalizeField(body.message, 2500);
+  const captchaToken = normalizeField(body.captchaToken, 512);
+  const captchaAnswer = normalizeField(body.captchaAnswer, 64);
 
   if (name.length < 2) {
     return NextResponse.json(
@@ -80,6 +110,14 @@ export async function POST(request: Request) {
   if (message.length < 10) {
     return NextResponse.json(
       { error: "Please share at least 10 characters about your project or demo request." },
+      { status: 400 }
+    );
+  }
+
+  const captchaCheck = verifyCaptchaChallenge(captchaToken, captchaAnswer);
+  if (!captchaCheck.valid) {
+    return NextResponse.json(
+      { error: captchaCheck.reason, captchaFailed: true },
       { status: 400 }
     );
   }
@@ -108,27 +146,34 @@ export async function POST(request: Request) {
   ].join("\n");
 
   try {
-    const result = await dispatchFormSubmission({
-      subject: `[Uddokta Soft] ${topic} — ${name}`,
-      html,
-      text,
-      replyTo: email,
-      payload: {
-        type: "contact-inquiry",
-        name,
-        email,
-        company,
-        topic,
-        selectedProduct,
-        message,
-      },
-      localFile: "inquiries.ndjson",
-    });
+    const [result, vboutSubscribed] = await Promise.all([
+      dispatchFormSubmission({
+        subject: `[Uddokta Soft] ${topic} — ${name}`,
+        html,
+        text,
+        replyTo: email,
+        payload: {
+          type: "contact-inquiry",
+          name,
+          email,
+          company,
+          topic,
+          selectedProduct,
+          message,
+        },
+        localFile: "inquiries.ndjson",
+      }),
+      subscribeToVboutForm({ name, email }).catch((vboutErr) => {
+        console.error("VBOUT auto-subscribe failed:", vboutErr);
+        return false;
+      }),
+    ]);
 
     return NextResponse.json({
       ok: true,
       referenceId: result.referenceId,
       channel: result.channel,
+      vboutSubscribed,
       message: "Your inquiry has been submitted to the Uddokta Soft team.",
     });
   } catch (err) {
@@ -136,7 +181,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          "Unable to dispatch your inquiry automatically right now. Please email hello@uddoktasoft.com directly.",
+          "Unable to dispatch your inquiry automatically right now. Please email sales@uddoktasoft.com directly.",
       },
       { status: 503 }
     );

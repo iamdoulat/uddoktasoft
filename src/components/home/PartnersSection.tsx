@@ -45,23 +45,23 @@ export function PartnersSection() {
       </Container>
 
       <div className="space-y-4">
-        {/* Track 1: Active Industry Verticals & Suites */}
-        <div className="marquee-pause relative w-full overflow-hidden">
+        {/* Track 1: Active Industry Verticals & Suites (Infinite Left) */}
+        <div className="relative w-full overflow-hidden">
           <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-14 sm:w-28 bg-gradient-to-r from-[#F8FAF9] via-[#F8FAF9]/85 to-transparent dark:from-[#061A14] dark:via-[#061A14]/85" />
           <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-14 sm:w-28 bg-gradient-to-l from-[#F8FAF9] via-[#F8FAF9]/85 to-transparent dark:from-[#061A14] dark:via-[#061A14]/85" />
 
-          <div className="flex w-max animate-marquee gap-4 px-4">
+          <div className="flex w-max animate-marquee will-change-transform">
             {[0, 1].map((dupIndex) => (
               <div
                 key={dupIndex}
                 aria-hidden={dupIndex === 1}
-                className="flex shrink-0 items-center gap-4"
+                className="flex shrink-0 items-center gap-4 pr-4"
               >
-                {supportedVerticals.map((vertical) => (
+                {[...supportedVerticals, ...supportedVerticals].map((vertical, itemIdx) => (
                   <Link
-                    key={`${dupIndex}-${vertical.slug}`}
+                    key={`${dupIndex}-${itemIdx}-${vertical.slug}`}
                     href={`/products/${vertical.slug}`}
-                    tabIndex={dupIndex === 1 ? -1 : undefined}
+                    tabIndex={dupIndex === 1 || itemIdx >= supportedVerticals.length ? -1 : undefined}
                     className="group flex h-[70px] min-w-[240px] items-center justify-between gap-3 rounded-2xl border border-[#E2E8E5] bg-[#F8FAF9]/95 px-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1B4C40]/40 hover:bg-white hover:shadow-[0_12px_28px_-14px_rgba(27,76,64,0.22)] dark:border-white/12 dark:bg-[#041410]/90 dark:hover:border-[#B3E719]/45 dark:hover:bg-[#0D2B22] dark:hover:shadow-[0_12px_28px_-14px_rgba(179,231,25,0.2)]"
                   >
                     <div className="flex items-center gap-3">
@@ -88,21 +88,21 @@ export function PartnersSection() {
           </div>
         </div>
 
-        {/* Track 2: Verified Platform & Infrastructure Compatibility (Reverse) */}
-        <div className="marquee-pause relative w-full overflow-hidden">
+        {/* Track 2: Verified Platform & Infrastructure Compatibility (Infinite Right) */}
+        <div className="relative w-full overflow-hidden">
           <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-14 sm:w-28 bg-gradient-to-r from-[#F8FAF9] via-[#F8FAF9]/85 to-transparent dark:from-[#061A14] dark:via-[#061A14]/85" />
           <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-14 sm:w-28 bg-gradient-to-l from-[#F8FAF9] via-[#F8FAF9]/85 to-transparent dark:from-[#061A14] dark:via-[#061A14]/85" />
 
-          <div className="flex w-max animate-marquee-reverse gap-4 px-4">
+          <div className="flex w-max animate-marquee-reverse will-change-transform">
             {[0, 1].map((dupIndex) => (
               <div
                 key={dupIndex}
                 aria-hidden={dupIndex === 1}
-                className="flex shrink-0 items-center gap-4"
+                className="flex shrink-0 items-center gap-4 pr-4"
               >
-                {ecosystemIntegrations.map((item) => (
+                {[...ecosystemIntegrations, ...ecosystemIntegrations].map((item, itemIdx) => (
                   <div
-                    key={`${dupIndex}-${item.name}`}
+                    key={`${dupIndex}-${itemIdx}-${item.name}`}
                     className="group flex h-[68px] min-w-[225px] items-center gap-3.5 rounded-2xl border border-[#E2E8E5] bg-white px-4 shadow-[0_6px_18px_-14px_rgba(9,22,39,0.2)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1B4C40]/35 hover:shadow-[0_14px_28px_-14px_rgba(27,76,64,0.25)] dark:border-white/12 dark:bg-[#041410] dark:hover:border-[#B3E719]/45 dark:hover:bg-[#0D2B22]"
                   >
                     <div

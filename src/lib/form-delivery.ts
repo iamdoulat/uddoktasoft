@@ -102,7 +102,8 @@ async function deliverViaResend({
   });
 
   if (!res.ok) {
-    throw new Error(`Resend API error (${res.status})`);
+    const errText = await res.text().catch(() => "");
+    throw new Error(`Resend API error (${res.status}): ${errText}`);
   }
   return true;
 }
@@ -136,6 +137,55 @@ async function persistLocalSubmission(
   await appendFile(targetPath, `${JSON.stringify(payload)}\n`, "utf8");
 }
 
+export async function subscribeToVboutForm({
+  name = "",
+  email,
+}: {
+  name?: string;
+  email: string;
+}): Promise<boolean> {
+  const cleanEmail = email.trim();
+  if (!EMAIL_REGEX.test(cleanEmail)) return false;
+
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  const firstName = parts[0] ?? "";
+  const lastName = parts.length > 1 ? parts.slice(1).join(" ") : "";
+
+  const formData = new FormData();
+  if (firstName) {
+    formData.append("vbout_EmbedForm[field][806316]", firstName);
+  }
+  if (lastName) {
+    formData.append("vbout_EmbedForm[field][806317]", lastName);
+  }
+  formData.append("vbout_EmbedForm[field][806318]", cleanEmail);
+  formData.append("_format", "json");
+
+  const res = await fetch(
+    "https://www.vbt.io/embedcode/submit/203563/?_format=json&vbtlng=en",
+    {
+      method: "POST",
+      headers: {
+        Origin: "https://uddoktasoft.com",
+        Referer: "https://uddoktasoft.com/contact",
+      },
+      body: formData,
+      signal: AbortSignal.timeout(6000),
+    }
+  );
+
+  if (!res.ok) {
+    throw new Error(`VBOUT submit failed (${res.status})`);
+  }
+
+  try {
+    const json = (await res.json()) as { status?: string };
+    return json.status === "success" || res.ok;
+  } catch {
+    return res.ok;
+  }
+}
+
 /**
  * Dispatches a form submission to configured providers (Resend email and/or HTTPS webhook)
  * or persists cleanly to `.data/<localFile>` when no external provider key is configured yet.
@@ -164,12 +214,20 @@ export async function dispatchFormSubmission({
 
   let sentChannel: DeliveryChannel | null = null;
 
-  if (await deliverViaResend({ subject, html, text, replyTo })) {
-    sentChannel = "resend";
+  try {
+    if (await deliverViaResend({ subject, html, text, replyTo })) {
+      sentChannel = "resend";
+    }
+  } catch (err) {
+    console.error("Resend delivery failed, falling back:", err);
   }
 
-  if (await deliverViaWebhook(enrichedPayload)) {
-    sentChannel = sentChannel ?? "webhook";
+  try {
+    if (await deliverViaWebhook(enrichedPayload)) {
+      sentChannel = sentChannel ?? "webhook";
+    }
+  } catch (err) {
+    console.error("Webhook delivery failed, falling back:", err);
   }
 
   if (sentChannel) {

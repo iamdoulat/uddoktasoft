@@ -61,7 +61,7 @@ export function ProductHero({ product }: { product: SoftwareProduct }) {
               {product.demoUrl && (
                 <Link
                   href={product.demoUrl}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#1B4C40]/20 bg-white px-6 py-3.5 text-sm font-bold text-[#1B4C40] transition-all duration-300 hover:border-[#1B4C40] hover:bg-[#EEF8D0] dark:border-white/15 dark:bg-[#09221B] dark:text-white dark:hover:border-[#B3E719] dark:hover:bg-[#0D2B22]"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#1B4C40]/20 bg-white px-6 py-3.5 text-sm font-bold text-[#1B4C40] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:scale-[1.03] hover:border-[#1B4C40] hover:bg-[#EEF8D0] hover:shadow-[0_14px_28px_-10px_rgba(27,76,64,0.22)] dark:border-white/15 dark:bg-[#09221B] dark:text-white dark:hover:border-[#B3E719] dark:hover:bg-[#0D2B22] dark:hover:text-[#B3E719] dark:hover:shadow-[0_14px_28px_-10px_rgba(179,231,25,0.22)]"
                 >
                   <span>Request a Demo</span>
                 </Link>
@@ -72,10 +72,10 @@ export function ProductHero({ product }: { product: SoftwareProduct }) {
                   href={product.websiteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full px-4 py-3 text-sm font-bold text-[#1B4C40] hover:underline dark:text-[#B3E719]"
+                  className="group inline-flex items-center gap-1.5 rounded-full px-4 py-3 text-sm font-bold text-[#1B4C40] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#EEF8D0]/80 dark:text-[#B3E719] dark:hover:bg-[#0D2B22]"
                 >
                   <span>Live Website</span>
-                  <ArrowUpRight className="h-4 w-4" />
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
               )}
             </div>
@@ -88,7 +88,7 @@ export function ProductHero({ product }: { product: SoftwareProduct }) {
               {product.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="inline-flex items-center gap-1 rounded-full border border-[#E2E8E5] bg-white px-3 py-1 text-xs font-semibold text-[#091627] dark:border-white/12 dark:bg-[#09221B] dark:text-[#E2EFEA]"
+                  className="inline-flex items-center gap-1 rounded-full border border-[#E2E8E5] bg-white px-3 py-1 text-xs font-semibold text-[#091627] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1B4C40]/35 dark:border-white/12 dark:bg-[#09221B] dark:text-[#E2EFEA] dark:hover:border-[#B3E719]/45 dark:hover:bg-[#0D2B22]"
                 >
                   <CheckCircle2 className="h-3 w-3 text-[#1B4C40] dark:text-[#B3E719]" />
                   {tech}
@@ -99,7 +99,7 @@ export function ProductHero({ product }: { product: SoftwareProduct }) {
 
           {/* Right Product Dashboard Preview */}
           <div className="lg:col-span-6">
-            <div className="rounded-[28px] border border-[#E2E8E5] bg-white p-3 sm:p-4 shadow-[0_28px_70px_-22px_rgba(9,22,39,0.18)] dark:border-white/12 dark:bg-[#09221B]">
+            <div className="rounded-[28px] border border-[#E2E8E5] bg-white p-3 sm:p-4 shadow-[0_28px_70px_-22px_rgba(9,22,39,0.18)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-[#1B4C40]/30 hover:shadow-[0_32px_78px_-20px_rgba(9,22,39,0.22)] dark:border-white/12 dark:bg-[#09221B] dark:hover:border-[#B3E719]/40">
               <div className="overflow-hidden rounded-2xl border border-[#E2E8E5] bg-[#F8FAF9] dark:border-white/10 dark:bg-[#041410]">
                 <Image
                   src={product.heroImage}

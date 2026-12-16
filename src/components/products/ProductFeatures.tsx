@@ -24,9 +24,9 @@ export function ProductFeaturesAndModules({
             {product.features.map((feat) => (
               <div
                 key={feat.title}
-                className="rounded-2xl border border-[#E2E8E5] bg-[#F8FAF9]/80 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#1B4C40]/30 hover:bg-white hover:shadow-[0_16px_40px_-18px_rgba(9,22,39,0.12)] dark:border-white/10 dark:bg-[#09221B] dark:hover:border-[#B3E719]/40"
+                className="group rounded-2xl border border-[#E2E8E5] bg-[#F8FAF9]/80 p-6 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:scale-[1.02] hover:border-[#1B4C40]/35 hover:bg-white hover:shadow-[0_18px_42px_-16px_rgba(9,22,39,0.14)] dark:border-white/10 dark:bg-[#09221B] dark:hover:border-[#B3E719]/50 dark:hover:bg-[#0D2B22] dark:hover:shadow-[0_18px_42px_-14px_rgba(179,231,25,0.2)]"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#091627] text-[#B3E719] dark:bg-[#B3E719] dark:text-[#041410]">
+                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#091627] text-[#B3E719] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3 dark:bg-[#B3E719] dark:text-[#041410]">
                   <DynamicIcon name={feat.icon} className="h-5 w-5" />
                 </span>
                 <h3 className="mt-5 text-lg font-bold text-[#091627] dark:text-white">
@@ -54,7 +54,7 @@ export function ProductFeaturesAndModules({
             {product.modules.map((mod, idx) => (
               <div
                 key={mod.name}
-                className="rounded-3xl border border-[#E2E8E5] bg-white p-6 sm:p-7 shadow-[0_12px_34px_-18px_rgba(9,22,39,0.1)] dark:border-white/10 dark:bg-[#09221B]"
+                className="rounded-3xl border border-[#E2E8E5] bg-white p-6 sm:p-7 shadow-[0_12px_34px_-18px_rgba(9,22,39,0.1)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-[#1B4C40]/35 hover:shadow-[0_18px_42px_-16px_rgba(9,22,39,0.14)] dark:border-white/10 dark:bg-[#09221B] dark:hover:border-[#B3E719]/45 dark:hover:bg-[#0D2B22] dark:hover:shadow-[0_18px_42px_-14px_rgba(179,231,25,0.18)]"
               >
                 <div className="flex items-center justify-between gap-3">
                   <span className="rounded-full bg-[#EEF8D0] px-3 py-1 font-mono text-[11px] font-bold text-[#1B4C40] dark:bg-[#B3E719]/20 dark:text-[#B3E719]">
@@ -100,7 +100,7 @@ export function ProductFeaturesAndModules({
                 {product.benefits.map((b) => (
                   <div
                     key={b.title}
-                    className="rounded-2xl border border-[#E2E8E5] bg-[#F8FAF9] p-5 dark:border-white/10 dark:bg-[#09221B]"
+                    className="rounded-2xl border border-[#E2E8E5] bg-[#F8FAF9] p-5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-[#1B4C40]/35 hover:bg-white hover:shadow-[0_16px_36px_-14px_rgba(9,22,39,0.12)] dark:border-white/10 dark:bg-[#09221B] dark:hover:border-[#B3E719]/45 dark:hover:bg-[#0D2B22] dark:hover:shadow-[0_16px_36px_-14px_rgba(179,231,25,0.18)]"
                   >
                     <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#1B4C40] dark:text-[#B3E719]">
                       {b.metricLabel}
@@ -127,9 +127,9 @@ export function ProductFeaturesAndModules({
                 {product.howItWorks.map((step) => (
                   <div
                     key={step.step}
-                    className="flex items-start gap-4 rounded-2xl border border-[#E2E8E5] bg-white p-5 shadow-xs dark:border-white/10 dark:bg-[#09221B]"
+                    className="group flex items-start gap-4 rounded-2xl border border-[#E2E8E5] bg-white p-5 shadow-xs transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-[#1B4C40]/35 hover:shadow-[0_16px_36px_-14px_rgba(9,22,39,0.12)] dark:border-white/10 dark:bg-[#09221B] dark:hover:border-[#B3E719]/45 dark:hover:bg-[#0D2B22] dark:hover:shadow-[0_16px_36px_-14px_rgba(179,231,25,0.18)]"
                   >
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#091627] font-mono text-sm font-bold text-[#B3E719] dark:bg-[#B3E719] dark:text-[#041410]">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#091627] font-mono text-sm font-bold text-[#B3E719] transition-transform duration-300 group-hover:scale-105 dark:bg-[#B3E719] dark:text-[#041410]">
                       {step.step}
                     </span>
                     <div>
@@ -164,7 +164,7 @@ export function ProductFeaturesAndModules({
                 {product.securityHighlights.map((sec) => (
                   <li
                     key={sec}
-                    className="flex items-start gap-3 rounded-2xl border border-white/12 bg-white/5 p-4 text-sm text-white/85"
+                    className="flex items-start gap-3 rounded-2xl border border-white/12 bg-white/5 p-4 text-sm text-white/85 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B3E719]/45 hover:bg-white/10"
                   >
                     <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#B3E719]" />
                     <span>{sec}</span>
@@ -186,7 +186,7 @@ export function ProductFeaturesAndModules({
                   {product.integrations.map((intg) => (
                     <div
                       key={intg.name}
-                      className="rounded-2xl border border-white/12 bg-white/5 p-4"
+                      className="rounded-2xl border border-white/12 bg-white/5 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#EAA79C]/50 hover:bg-white/10"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <h3 className="text-base font-bold text-white">

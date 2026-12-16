@@ -32,14 +32,14 @@ export function Accordion({
           <div
             key={item.question}
             className={cn(
-              "rounded-2xl border transition-all duration-300",
+              "group rounded-2xl border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:scale-[1.015]",
               dark
                 ? isOpen
-                  ? "border-[#B3E719]/50 bg-white/10"
-                  : "border-white/12 bg-white/5 hover:border-white/25"
+                  ? "border-[#B3E719]/50 bg-white/10 hover:border-[#B3E719]/75 hover:shadow-[0_16px_36px_-14px_rgba(179,231,25,0.22)]"
+                  : "border-white/12 bg-white/5 hover:border-[#B3E719]/45 hover:bg-white/10 hover:shadow-[0_16px_36px_-14px_rgba(179,231,25,0.18)]"
                 : isOpen
-                  ? "border-[#1B4C40]/30 bg-white shadow-[0_14px_34px_-16px_rgba(9,22,39,0.12)] dark:border-[#B3E719]/40 dark:bg-[#09221B]"
-                  : "border-[#E2E8E5] bg-white hover:border-[#1B4C40]/20 dark:border-white/10 dark:bg-[#09221B]/80 dark:hover:border-white/25"
+                  ? "border-[#1B4C40]/30 bg-white shadow-[0_14px_34px_-16px_rgba(9,22,39,0.12)] hover:border-[#1B4C40]/50 hover:shadow-[0_20px_42px_-14px_rgba(27,76,64,0.2)] dark:border-[#B3E719]/40 dark:bg-[#09221B] dark:hover:border-[#B3E719]/65 dark:hover:bg-[#0D2B22] dark:hover:shadow-[0_20px_42px_-14px_rgba(179,231,25,0.22)]"
+                  : "border-[#E2E8E5] bg-white hover:border-[#1B4C40]/35 hover:shadow-[0_18px_38px_-14px_rgba(27,76,64,0.18)] dark:border-white/10 dark:bg-[#09221B]/80 dark:hover:border-[#B3E719]/45 dark:hover:bg-[#0D2B22] dark:hover:shadow-[0_18px_38px_-14px_rgba(179,231,25,0.18)]"
             )}
           >
             <h3>
@@ -57,12 +57,12 @@ export function Accordion({
                 <span>{item.question}</span>
                 <span
                   className={cn(
-                    "flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors duration-300",
+                    "flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 group-hover:scale-110",
                     isOpen
                       ? "bg-[#B3E719] text-[#091627]"
                       : dark
-                        ? "bg-white/10 text-white"
-                        : "bg-[#F1F5F3] text-[#091627] dark:bg-white/10 dark:text-white"
+                        ? "bg-white/10 text-white group-hover:bg-[#B3E719]/20 group-hover:text-[#B3E719]"
+                        : "bg-[#F1F5F3] text-[#091627] group-hover:bg-[#EEF8D0] group-hover:text-[#1B4C40] dark:bg-white/10 dark:text-white dark:group-hover:bg-[#B3E719]/20 dark:group-hover:text-[#B3E719]"
                   )}
                 >
                   <ChevronDown

@@ -12,7 +12,7 @@ export function AboutSection() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Visual Architecture Card */}
           <AnimatedSection className="lg:col-span-5">
-            <div className="relative overflow-hidden rounded-3xl bg-[#091627] p-7 sm:p-9 text-white shadow-[0_24px_60px_-20px_rgba(9,22,39,0.4)] dark:border dark:border-white/12 dark:bg-[#09221B]">
+            <div className="relative overflow-hidden rounded-3xl bg-[#091627] p-7 sm:p-9 text-white shadow-[0_24px_60px_-20px_rgba(9,22,39,0.4)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_28px_70px_-18px_rgba(9,22,39,0.52)] dark:border dark:border-white/12 dark:bg-[#09221B] dark:hover:border-[#B3E719]/25">
               <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-[#B3E719]/20 blur-2xl" />
               <div className="pointer-events-none absolute -bottom-16 -left-12 h-44 w-44 rounded-full bg-[#EAA79C]/20 blur-2xl" />
 
@@ -34,9 +34,9 @@ export function AboutSection() {
                 {companyStats.map((stat) => (
                   <div
                     key={stat.label}
-                    className="rounded-2xl border border-white/12 bg-white/5 p-4 dark:bg-[#041410]/65"
+                    className="group rounded-2xl border border-white/12 bg-white/5 p-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:scale-[1.03] hover:border-[#B3E719]/50 hover:bg-white/10 hover:shadow-[0_16px_32px_-12px_rgba(179,231,25,0.28)] dark:bg-[#041410]/65 dark:hover:bg-[#0D2B22]/90"
                   >
-                    <div className="text-xl font-extrabold text-[#B3E719]">
+                    <div className="text-xl font-extrabold text-[#B3E719] transition-transform duration-300 group-hover:translate-x-0.5">
                       {stat.value}
                     </div>
                     <div className="mt-1 text-xs font-bold text-white">
@@ -61,9 +61,9 @@ export function AboutSection() {
             />
 
             <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl border border-[#E2E8E5] bg-white p-5 dark:border-white/10 dark:bg-[#09221B]">
+              <div className="group rounded-2xl border border-[#E2E8E5] bg-white p-5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:scale-[1.02] hover:border-[#1B4C40]/40 hover:shadow-[0_20px_42px_-14px_rgba(27,76,64,0.22)] dark:border-white/10 dark:bg-[#09221B] dark:hover:border-[#B3E719]/45 dark:hover:bg-[#0D2B22] dark:hover:shadow-[0_20px_42px_-14px_rgba(179,231,25,0.2)]">
                 <div className="flex items-center gap-2.5 text-sm font-bold text-[#091627] dark:text-white">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#EEF8D0] text-[#1B4C40] dark:bg-[#B3E719]/20 dark:text-[#B3E719]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#EEF8D0] text-[#1B4C40] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3 dark:bg-[#B3E719]/20 dark:text-[#B3E719]">
                     <Compass className="h-4 w-4" />
                   </span>
                   Our Mission
@@ -73,9 +73,9 @@ export function AboutSection() {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-[#E2E8E5] bg-white p-5 dark:border-white/10 dark:bg-[#09221B]">
+              <div className="group rounded-2xl border border-[#E2E8E5] bg-white p-5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:scale-[1.02] hover:border-[#EAA79C]/65 hover:shadow-[0_20px_42px_-14px_rgba(234,167,156,0.28)] dark:border-white/10 dark:bg-[#09221B] dark:hover:border-[#EAA79C]/50 dark:hover:bg-[#0D2B22] dark:hover:shadow-[0_20px_42px_-14px_rgba(234,167,156,0.2)]">
                 <div className="flex items-center gap-2.5 text-sm font-bold text-[#091627] dark:text-white">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FDF2F0] text-[#9B4B3F] dark:bg-[#EAA79C]/15 dark:text-[#EAA79C]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FDF2F0] text-[#9B4B3F] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 dark:bg-[#EAA79C]/15 dark:text-[#EAA79C]">
                     <Eye className="h-4 w-4" />
                   </span>
                   Our Vision
@@ -101,10 +101,10 @@ export function AboutSection() {
             <div className="mt-8">
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 rounded-full border border-[#091627]/15 bg-white px-6 py-3 text-sm font-bold text-[#091627] transition-all hover:border-[#1B4C40] hover:bg-[#EEF8D0] dark:border-white/15 dark:bg-[#09221B] dark:text-white dark:hover:border-[#B3E719] dark:hover:bg-[#0D2B22]"
+                className="group inline-flex items-center gap-2 rounded-full border border-[#091627]/15 bg-white px-6 py-3 text-sm font-bold text-[#091627] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:scale-[1.03] hover:border-[#1B4C40] hover:bg-[#1B4C40] hover:text-white hover:shadow-[0_14px_28px_-10px_rgba(27,76,64,0.35)] dark:border-white/15 dark:bg-[#09221B] dark:text-white dark:hover:border-[#B3E719] dark:hover:bg-[#B3E719] dark:hover:text-[#041410] dark:hover:shadow-[0_14px_28px_-10px_rgba(179,231,25,0.32)]"
               >
                 <span>Learn More About Uddokta Soft</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </div>
           </AnimatedSection>

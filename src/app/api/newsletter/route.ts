@@ -5,6 +5,7 @@ import {
   EMAIL_REGEX,
   escapeHtml,
   getClientIp,
+  subscribeToVboutForm,
 } from "@/lib/form-delivery";
 
 interface NewsletterRequestBody {
@@ -53,22 +54,29 @@ export async function POST(request: Request) {
   }
 
   try {
-    const result = await dispatchFormSubmission({
-      subject: `[Uddokta Soft] Newsletter Subscription — ${email}`,
-      html: `<p>New newsletter subscriber: <strong>${escapeHtml(email)}</strong></p>`,
-      text: `New newsletter subscriber: ${email}`,
-      replyTo: email,
-      payload: {
-        type: "newsletter-subscription",
-        email,
-      },
-      localFile: "newsletter.ndjson",
-    });
+    const [result, vboutSubscribed] = await Promise.all([
+      dispatchFormSubmission({
+        subject: `[Uddokta Soft] Newsletter Subscription — ${email}`,
+        html: `<p>New newsletter subscriber: <strong>${escapeHtml(email)}</strong></p>`,
+        text: `New newsletter subscriber: ${email}`,
+        replyTo: email,
+        payload: {
+          type: "newsletter-subscription",
+          email,
+        },
+        localFile: "newsletter.ndjson",
+      }),
+      subscribeToVboutForm({ email }).catch((vboutErr) => {
+        console.error("VBOUT newsletter subscribe failed:", vboutErr);
+        return false;
+      }),
+    ]);
 
     return NextResponse.json({
       ok: true,
       referenceId: result.referenceId,
       channel: result.channel,
+      vboutSubscribed,
       message: "Thanks! You're subscribed for updates.",
     });
   } catch (err) {

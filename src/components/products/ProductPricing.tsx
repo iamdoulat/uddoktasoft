@@ -45,7 +45,7 @@ export function ProductPricing({
             aria-checked={annual}
             aria-label="Toggle annual billing discount"
             onClick={() => setAnnual((prev) => !prev)}
-            className="relative inline-flex h-7 w-13 items-center rounded-full bg-[#091627] p-1 transition-colors dark:bg-[#1B4C40] cursor-pointer"
+            className="relative inline-flex h-7 w-13 items-center rounded-full bg-[#091627] p-1 transition-all duration-200 hover:scale-105 dark:bg-[#1B4C40] cursor-pointer"
           >
             <span
               className={`inline-block h-5 w-5 rounded-full bg-[#B3E719] transition-transform ${
@@ -73,10 +73,10 @@ export function ProductPricing({
             return (
               <div
                 key={plan.name}
-                className={`flex flex-col justify-between rounded-3xl border p-7 transition-all ${
+                className={`flex flex-col justify-between rounded-3xl border p-7 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:scale-[1.02] ${
                   plan.highlighted
-                    ? "border-[#1B4C40] bg-[#091627] text-white shadow-[0_24px_60px_-20px_rgba(9,22,39,0.4)] dark:border-[#B3E719]/45 dark:bg-[#0D2B22]"
-                    : "border-[#E2E8E5] bg-[#F8FAF9] text-[#091627] dark:border-white/10 dark:bg-[#09221B] dark:text-white"
+                    ? "border-[#1B4C40] bg-[#091627] text-white shadow-[0_24px_60px_-20px_rgba(9,22,39,0.4)] hover:border-[#B3E719] hover:shadow-[0_26px_64px_-18px_rgba(179,231,25,0.28)] dark:border-[#B3E719]/45 dark:bg-[#0D2B22]"
+                    : "border-[#E2E8E5] bg-[#F8FAF9] text-[#091627] hover:border-[#1B4C40]/35 hover:bg-white hover:shadow-[0_20px_46px_-16px_rgba(9,22,39,0.14)] dark:border-white/10 dark:bg-[#09221B] dark:text-white dark:hover:border-[#B3E719]/50 dark:hover:bg-[#0D2B22] dark:hover:shadow-[0_20px_46px_-14px_rgba(179,231,25,0.2)]"
                 }`}
               >
                 <div>
@@ -118,14 +118,14 @@ export function ProductPricing({
 
                 <Link
                   href={`/contact?product=${productSlug}&plan=${encodeURIComponent(plan.name)}`}
-                  className={`mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-colors ${
+                  className={`group mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] ${
                     plan.highlighted
                       ? "bg-[#B3E719] text-[#091627] hover:bg-[#a2d60d]"
                       : "bg-[#091627] text-white hover:bg-[#1B4C40] dark:bg-white/10 dark:hover:bg-[#B3E719] dark:hover:text-[#041410]"
                   }`}
                 >
                   <span>{plan.ctaLabel}</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </Link>
               </div>
             );

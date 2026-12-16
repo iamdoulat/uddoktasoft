@@ -14,7 +14,7 @@ export function ProductCard({
   return (
     <article
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-3xl border border-[#E2E8E5] bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-[#1B4C40]/30 hover:shadow-[0_24px_54px_-20px_rgba(9,22,39,0.16)] dark:border-white/10 dark:bg-[#09221B] dark:hover:border-[#B3E719]/40 dark:hover:shadow-[0_24px_54px_-20px_rgba(0,0,0,0.6)]",
+        "group relative flex h-full flex-col overflow-hidden rounded-3xl border border-[#E2E8E5] bg-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:scale-[1.015] hover:border-[#1B4C40]/35 hover:shadow-[0_24px_54px_-18px_rgba(9,22,39,0.18)] dark:border-white/10 dark:bg-[#09221B] dark:hover:border-[#B3E719]/45 dark:hover:bg-[#0D2B22]/90 dark:hover:shadow-[0_24px_54px_-18px_rgba(179,231,25,0.18)]",
         className
       )}
     >
@@ -56,7 +56,7 @@ export function ProductCard({
                   ? "bg-[#091627]/85 text-white dark:bg-[#1B4C40] dark:text-[#B3E719]"
                   : product.status === "Beta"
                     ? "bg-[#FDF2F0]/95 text-[#9B4B3F] border border-[#EAA79C]/50"
-                    : "bg-white/90 text-[#4A5D58]"
+                    : "bg-white/90 text-[#4A5D58] dark:bg-[#09221B]/90 dark:text-[#B5C9C2]"
               )}
             >
               {product.status}
@@ -114,17 +114,17 @@ export function ProductCard({
         <div className="mt-auto flex items-center gap-2.5 pt-6">
           <Link
             href={`/products/${product.slug}`}
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[#1B4C40] bg-[#1B4C40] px-4 py-2.5 text-xs font-bold text-white transition-all duration-300 hover:bg-[#B3E719] hover:text-[#1B4C40] dark:border-[#B3E719] dark:bg-[#B3E719] dark:text-[#1B4C40] dark:hover:bg-[#1B4C40] dark:hover:text-[#B3E719]"
+            className="group/btn inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[#1B4C40] bg-[#1B4C40] px-4 py-2.5 text-xs font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] hover:bg-[#B3E719] hover:text-[#1B4C40] hover:shadow-md dark:border-[#B3E719] dark:bg-[#B3E719] dark:text-[#1B4C40] dark:hover:bg-[#1B4C40] dark:hover:text-[#B3E719]"
           >
             <span>View Product Details</span>
-            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:translate-x-0.5" />
           </Link>
 
           {product.demoUrl && (
             <Link
               href={product.demoUrl}
               aria-label={`Request live demo of ${product.name}`}
-              className="inline-flex items-center justify-center gap-1 rounded-full border border-[#E2E8E5] bg-white px-3.5 py-2.5 text-xs font-bold text-[#091627] transition-colors hover:border-[#1B4C40] hover:bg-[#EEF8D0] dark:border-white/15 dark:bg-[#0D2B22] dark:text-white dark:hover:border-[#B3E719] dark:hover:text-[#B3E719]"
+              className="inline-flex items-center justify-center gap-1 rounded-full border border-[#E2E8E5] bg-white px-3.5 py-2.5 text-xs font-bold text-[#091627] transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.03] hover:border-[#1B4C40] hover:bg-[#EEF8D0] dark:border-white/15 dark:bg-[#0D2B22] dark:text-white dark:hover:border-[#B3E719] dark:hover:bg-[#1B4C40] dark:hover:text-[#B3E719]"
             >
               <span>Demo</span>
               <ArrowUpRight className="h-3.5 w-3.5" />

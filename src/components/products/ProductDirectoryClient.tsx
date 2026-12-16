@@ -149,10 +149,10 @@ export function ProductDirectoryClient({
                 setVisibleCount(6);
               }}
               aria-pressed={onlyFeatured}
-              className={`inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-full border px-4 text-xs font-bold transition-colors cursor-pointer ${
+              className={`inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-full border px-4 text-xs font-bold transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] cursor-pointer ${
                 onlyFeatured
-                  ? "border-[#1B4C40] bg-[#EEF8D0] text-[#1B4C40] dark:border-[#B3E719] dark:bg-[#B3E719] dark:text-[#041410]"
-                  : "border-[#E2E8E5] bg-white text-[#4A5D58] hover:border-[#1B4C40]/30 dark:border-white/12 dark:bg-[#041410] dark:text-[#B5C9C2]"
+                  ? "border-[#1B4C40] bg-[#EEF8D0] text-[#1B4C40] shadow-xs dark:border-[#B3E719] dark:bg-[#B3E719] dark:text-[#041410]"
+                  : "border-[#E2E8E5] bg-white text-[#4A5D58] hover:border-[#1B4C40]/40 hover:bg-[#F8FAF9] dark:border-white/12 dark:bg-[#041410] dark:text-[#B5C9C2] dark:hover:border-[#B3E719]/50 dark:hover:bg-[#0D2B22] dark:hover:text-white"
               }`}
             >
               <Sparkles className="h-3.5 w-3.5" />
@@ -173,10 +173,10 @@ export function ProductDirectoryClient({
               setSelectedTag("All");
               setVisibleCount(6);
             }}
-            className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+            className={`rounded-full px-3 py-1 text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.03] cursor-pointer ${
               selectedTag === "All"
                 ? "bg-[#091627] text-white dark:bg-[#B3E719] dark:text-[#041410]"
-                : "bg-[#F1F5F3] text-[#4A5D58] hover:bg-[#E2E8E5] dark:bg-[#0D2B22] dark:text-[#B5C9C2]"
+                : "bg-[#F1F5F3] text-[#4A5D58] hover:bg-[#E2E8E5] dark:bg-[#0D2B22] dark:text-[#B5C9C2] dark:hover:bg-[#1B4C40] dark:hover:text-white"
             }`}
           >
             All
@@ -189,10 +189,10 @@ export function ProductDirectoryClient({
                 setSelectedTag(tag);
                 setVisibleCount(6);
               }}
-              className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+              className={`rounded-full px-3 py-1 text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.03] cursor-pointer ${
                 selectedTag === tag
                   ? "bg-[#1B4C40] text-white dark:bg-[#B3E719] dark:text-[#041410]"
-                  : "bg-[#F1F5F3] text-[#4A5D58] hover:bg-[#E2E8E5] dark:bg-[#0D2B22] dark:text-[#B5C9C2]"
+                  : "bg-[#F1F5F3] text-[#4A5D58] hover:bg-[#E2E8E5] dark:bg-[#0D2B22] dark:text-[#B5C9C2] dark:hover:bg-[#1B4C40] dark:hover:text-white"
               }`}
             >
               {tag}
@@ -219,7 +219,7 @@ export function ProductDirectoryClient({
           <button
             type="button"
             onClick={resetFilters}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8E5] bg-white px-4 py-1.5 text-xs font-bold text-[#091627] hover:bg-[#F1F5F3] dark:border-white/15 dark:bg-[#09221B] dark:text-white cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8E5] bg-white px-4 py-1.5 text-xs font-bold text-[#091627] transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.03] hover:border-[#1B4C40]/35 hover:bg-[#F1F5F3] dark:border-white/15 dark:bg-[#09221B] dark:text-white dark:hover:bg-[#0D2B22] dark:hover:border-[#B3E719]/50 dark:hover:text-[#B3E719] cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reset Filters
@@ -239,7 +239,7 @@ export function ProductDirectoryClient({
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#091627] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#1B4C40] dark:bg-[#B3E719] dark:text-[#041410] cursor-pointer"
+            className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#091627] px-6 py-2.5 text-xs font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.03] hover:bg-[#1B4C40] dark:bg-[#B3E719] dark:text-[#041410] dark:hover:bg-[#1B4C40] dark:hover:text-[#B3E719] cursor-pointer"
           >
             Show All Products
           </button>
@@ -257,7 +257,7 @@ export function ProductDirectoryClient({
               <button
                 type="button"
                 onClick={() => setVisibleCount((prev) => prev + 6)}
-                className="inline-flex items-center gap-2 rounded-full border border-[#091627]/15 bg-white px-7 py-3 text-sm font-bold text-[#091627] shadow-sm transition-all hover:border-[#1B4C40] hover:bg-[#EEF8D0] dark:border-white/15 dark:bg-[#09221B] dark:text-white dark:hover:border-[#B3E719] cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#091627]/15 bg-white px-7 py-3 text-sm font-bold text-[#091627] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:border-[#1B4C40] hover:bg-[#EEF8D0] hover:shadow-[0_14px_28px_-10px_rgba(27,76,64,0.22)] dark:border-white/15 dark:bg-[#09221B] dark:text-white dark:hover:border-[#B3E719] dark:hover:bg-[#0D2B22] dark:hover:text-[#B3E719] dark:hover:shadow-[0_14px_28px_-10px_rgba(179,231,25,0.22)] cursor-pointer"
               >
                 Load More Products ({filtered.length - visibleProducts.length} remaining)
               </button>

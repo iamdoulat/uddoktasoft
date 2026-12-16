@@ -1,22 +1,27 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import Script from "next/script";
 import {
   ArrowRight,
-  CheckCircle2,
+  ArrowUp,
+  ArrowUpRight,
   Globe,
-  Loader2,
   Mail,
   MapPin,
   Phone,
+  X,
 } from "lucide-react";
 import { BrandLogo } from "@/components/shared/BrandLogo";
 import { Container } from "@/components/shared/Container";
+import { WhatsAppIcon } from "@/components/shared/ContactInteractiveHub";
 import { products } from "@/data/products";
 import { services } from "@/data/services";
 import { footerLegalLinks, footerQuickLinks } from "@/data/navigation";
 import { SITE_CONFIG } from "@/lib/seo";
+
+const VBOUT_FORM_URL = "https://app.vbout.com/bipsms/f/203563";
 
 const emptySubscribe = () => () => {};
 
@@ -26,48 +31,27 @@ export function Footer() {
     () => true,
     () => false
   );
-  const [email, setEmail] = useState("");
-  const [isSubscribing, setIsSubscribing] = useState(false);
-  const [subscribed, setSubscribed] = useState(false);
-  const [subscribeError, setSubscribeError] = useState("");
+  const [modalOpen, setModalOpen] = useState(false);
+  const currentYear = mounted ? new Date().getFullYear() : 2026;
+  const telHref = `tel:${SITE_CONFIG.phone.replace(/[^+\d]/g, "")}`;
 
-  const handleSubscribe = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (isSubscribing) return;
-
-    const normalized = email.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(normalized) || normalized.length > 160) {
-      setSubscribeError("Please enter a valid work email address.");
-      return;
-    }
-
-    setSubscribeError("");
-    setIsSubscribing(true);
-
-    try {
-      const response = await fetch("/api/newsletter", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: normalized }),
-      });
-
-      const data = (await response.json()) as { ok?: boolean; error?: string };
-      if (!response.ok || !data.ok) {
-        setSubscribeError(data.error || "Unable to subscribe right now.");
-        return;
-      }
-
-      setSubscribed(true);
-      setEmail("");
-    } catch {
-      setSubscribeError("Network error. Please try again.");
-    } finally {
-      setIsSubscribing(false);
-    }
-  };
+  useEffect(() => {
+    if (!modalOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setModalOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [modalOpen]);
 
   return (
-    <footer className="relative overflow-hidden bg-[#091627] text-white dark:bg-[#030F0C] dark:border-t dark:border-white/10">
+    <>
+      <Script
+        src="https://www.vbt.io/ext/vbtforms.js?lang=en"
+        strategy="afterInteractive"
+        charSet="utf-8"
+      />
+      <footer className="relative overflow-hidden bg-[#091627] text-white dark:bg-[#030F0C] dark:border-t dark:border-white/10">
       <div className="pointer-events-none absolute inset-0 bg-dark-grid opacity-55" />
       <div className="pointer-events-none absolute -top-40 right-0 h-96 w-96 rounded-full bg-[#1B4C40]/35 blur-3xl" />
 
@@ -92,7 +76,12 @@ export function Footer() {
               {SITE_CONFIG.phone && (
                 <div className="flex items-center gap-2.5">
                   <Phone className="h-4 w-4 text-[#EAA79C]" aria-hidden="true" />
-                  <span>{SITE_CONFIG.phone}</span>
+                  <a
+                    href={`tel:${SITE_CONFIG.phone.replace(/[^+\d]/g, "")}`}
+                    className="hover:text-[#B3E719] transition-colors"
+                  >
+                    {SITE_CONFIG.phone}
+                  </a>
                 </div>
               )}
               <div className="flex items-center gap-2.5">
@@ -198,86 +187,195 @@ export function Footer() {
             </div>
 
             <div className="rounded-2xl border border-white/12 bg-white/5 p-4">
-              <h4 className="text-sm font-bold text-white">Product Updates</h4>
+              <div className="flex items-center justify-between gap-2">
+                <h4 className="text-sm font-bold text-white">Product Updates</h4>
+                <a
+                  href={VBOUT_FORM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#B3E719]/15 px-2.5 py-0.5 text-[10px] font-bold text-[#B3E719] transition-colors hover:bg-[#B3E719] hover:text-[#041410]"
+                >
+                  <span>Direct Link</span>
+                  <ArrowUpRight className="h-3 w-3" />
+                </a>
+              </div>
               <p className="mt-1 text-xs text-white/65">
                 Get release notes, engineering insights, and product announcements.
               </p>
-              {subscribed ? (
-                <div className="mt-3 flex items-center gap-2 rounded-xl bg-[#1B4C40]/60 px-3 py-2.5 text-xs font-semibold text-[#B3E719]">
-                  <CheckCircle2 className="h-4 w-4 shrink-0" />
-                  <span>Thanks! You&apos;re subscribed for updates.</span>
+
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  setModalOpen(true);
+                }}
+                className="mt-3"
+              >
+                <div className="flex gap-2">
+                  <span className="relative flex min-w-0 flex-1">
+                    <label htmlFor="footer-newsletter" className="sr-only">
+                      Subscribe to product updates
+                    </label>
+                    <input
+                      id="footer-newsletter"
+                      type="email"
+                      readOnly
+                      onClick={() => setModalOpen(true)}
+                      value=""
+                      placeholder="you@company.com"
+                      aria-haspopup="dialog"
+                      className="w-full cursor-pointer rounded-full border border-white/15 bg-white/10 px-3.5 py-2 text-xs text-white placeholder:text-white/50 transition-colors hover:border-[#B3E719]/60 focus:border-[#B3E719] focus:outline-none"
+                    />
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setModalOpen(true)}
+                    aria-haspopup="dialog"
+                    aria-expanded={modalOpen}
+                    aria-label="Open Product Updates subscription form"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#B3E719] bg-[#B3E719] text-[#1B4C40] transition-all duration-300 hover:scale-105 hover:bg-[#1B4C40] hover:text-[#B3E719] cursor-pointer"
+                  >
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
                 </div>
-              ) : !mounted ? (
-                <div
-                  aria-hidden="true"
-                  className="mt-3 h-9 rounded-full border border-white/15 bg-white/10"
-                />
-              ) : (
-                <form onSubmit={handleSubscribe} noValidate className="mt-3 space-y-2">
-                  <div className="flex gap-2">
-                    <span className="relative flex min-w-0 flex-1">
-                      <label htmlFor="footer-newsletter" className="sr-only">
-                        Email address
-                      </label>
-                      <input
-                        id="footer-newsletter"
-                        type="email"
-                        required
-                        maxLength={160}
-                        autoComplete="email"
-                        data-lpignore="true"
-                        value={email}
-                        onChange={(e) => {
-                          setEmail(e.target.value);
-                          if (subscribeError) setSubscribeError("");
-                        }}
-                        placeholder="you@company.com"
-                        aria-invalid={Boolean(subscribeError)}
-                        className="w-full rounded-full border border-white/15 bg-white/10 px-3.5 py-2 text-xs text-white placeholder:text-white/45 focus:border-[#B3E719] focus:outline-none"
-                      />
-                    </span>
-                    <button
-                      type="submit"
-                      disabled={isSubscribing}
-                      aria-label="Subscribe to newsletter"
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#B3E719] text-[#1B4C40] transition-all duration-300 hover:bg-[#1B4C40] hover:text-[#B3E719] disabled:opacity-60 border border-[#B3E719] cursor-pointer"
-                    >
-                      {isSubscribing ? (
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                      ) : (
-                        <ArrowRight className="h-4 w-4" />
-                      )}
-                    </button>
-                  </div>
-                  {subscribeError && (
-                    <p role="alert" className="text-[11px] font-medium text-[#EAA79C]">
-                      {subscribeError}
-                    </p>
-                  )}
-                </form>
-              )}
+              </form>
             </div>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/12 pt-8 text-xs text-white/60 sm:flex-row">
-          <p>
-            © 2026 {SITE_CONFIG.name}. All rights reserved.
-          </p>
-          <div className="flex items-center gap-6">
-            {footerLegalLinks.map((link) => (
+        {/* Interactive Bottom Bar */}
+        <div className="mt-14 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-4 sm:px-6 backdrop-blur-sm">
+          <div className="flex flex-col items-center justify-between gap-4 lg:flex-row">
+            {/* Copyright & Live Status */}
+            <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-white/75 lg:justify-start">
+              <p className="font-medium text-white/85">
+                © 2001-{currentYear} {SITE_CONFIG.name}. All rights reserved.
+              </p>
+              <span className="hidden h-3.5 w-px bg-white/15 sm:inline-block" />
               <Link
-                key={link.href}
-                href={link.href}
-                className="transition-colors hover:text-white"
+                href="/contact"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#25D366]/30 bg-[#25D366]/10 px-2.5 py-1 text-[11px] font-semibold text-[#6ee7a0] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#25D366]/60 hover:bg-[#25D366]/20"
               >
-                {link.label}
+                <span className="h-1.5 w-1.5 rounded-full bg-[#25D366] animate-pulse" />
+                <span>Support &amp; Systems Active</span>
               </Link>
-            ))}
+            </div>
+
+            {/* Interactive Quick Support & Legal Pills */}
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <a
+                href={SITE_CONFIG.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat on WhatsApp"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-white/80 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#25D366]/60 hover:bg-[#25D366]/15 hover:text-[#6ee7a0]"
+              >
+                <WhatsAppIcon className="h-3.5 w-3.5 text-[#25D366]" />
+                <span>WhatsApp</span>
+              </a>
+
+              <a
+                href={telHref}
+                aria-label={`Call ${SITE_CONFIG.phone}`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-white/80 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#EAA79C]/60 hover:bg-[#EAA79C]/15 hover:text-[#EAA79C]"
+              >
+                <Phone className="h-3 w-3 text-[#EAA79C]" />
+                <span>{SITE_CONFIG.phone}</span>
+              </a>
+
+              {footerLegalLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="rounded-full border border-white/12 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-white/75 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B3E719]/50 hover:bg-[#B3E719]/15 hover:text-[#B3E719]"
+                >
+                  {link.label}
+                </Link>
+              ))}
+
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                aria-label="Scroll back to top"
+                className="inline-flex items-center gap-1 rounded-full border border-[#B3E719]/35 bg-[#B3E719]/15 px-3 py-1.5 text-[11px] font-bold text-[#B3E719] transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.03] hover:bg-[#B3E719] hover:text-[#041410] cursor-pointer"
+              >
+                <span>Top</span>
+                <ArrowUp className="h-3 w-3" />
+              </button>
+            </div>
           </div>
         </div>
       </Container>
     </footer>
+
+      {/* Product Updates VBOUT Popup Modal */}
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-hidden={!modalOpen}
+        aria-labelledby="product-updates-modal-title"
+        onClick={() => setModalOpen(false)}
+        className={`fixed inset-0 z-50 flex items-center justify-center bg-[#041410]/80 p-4 backdrop-blur-md transition-all duration-300 ${
+          modalOpen
+            ? "visible opacity-100 pointer-events-auto"
+            : "invisible opacity-0 pointer-events-none"
+        }`}
+      >
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className={`relative w-full max-w-md rounded-3xl border border-[#E2E8E5] bg-white p-5 sm:p-6 shadow-2xl transition-all duration-300 dark:border-white/15 dark:bg-[#09221B] ${
+            modalOpen ? "scale-100 translate-y-0" : "scale-95 translate-y-4"
+          }`}
+        >
+          <div className="flex items-start justify-between gap-4 border-b border-[#E2E8E5] pb-4 dark:border-white/10">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF8D0] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#1B4C40] dark:bg-[#B3E719]/20 dark:text-[#B3E719]">
+                Product Updates
+              </span>
+              <h3
+                id="product-updates-modal-title"
+                className="mt-2 text-lg font-bold text-[#091627] dark:text-white"
+              >
+                Subscribe for Release Notes &amp; News
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={() => setModalOpen(false)}
+              aria-label="Close subscription form"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E2E8E5] text-[#091627] transition-all hover:scale-105 hover:bg-[#F1F5F3] dark:border-white/15 dark:text-white dark:hover:bg-[#0D2B22] cursor-pointer"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+
+          <div
+            id="vbtEFWrapper-203563"
+            className="mt-4 max-h-[65vh] overflow-y-auto rounded-2xl border border-[#E2E8E5] bg-white p-2 text-[#091627]"
+          >
+            <div
+              className="vboutEmbedFormBox"
+              id="vboutEmbedFormBox-203563"
+              data-vbtfc="04482766d30a274d4170aab83cbf918d"
+              suppressHydrationWarning
+            />
+          </div>
+
+          <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#E2E8E5] pt-3 text-xs dark:border-white/10">
+            <span className="text-[#647671] dark:text-[#88A49B]">
+              Official Uddokta Soft updates portal
+            </span>
+            <a
+              href={VBOUT_FORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-bold text-[#1B4C40] hover:underline dark:text-[#B3E719]"
+            >
+              <span>Open Full Form</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </>
   );
 }

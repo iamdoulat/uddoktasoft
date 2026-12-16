@@ -43,10 +43,10 @@ export default function ProductsDirectoryPage() {
 
             <Link
               href="/contact?intent=custom"
-              className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-[#091627] px-6 py-3 text-sm font-bold text-white transition-all hover:bg-[#1B4C40] dark:bg-[#B3E719] dark:text-[#041410]"
+              className="group inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-[#091627] bg-[#091627] px-6 py-3 text-sm font-bold text-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:scale-[1.03] hover:border-[#1B4C40] hover:bg-[#1B4C40] hover:shadow-[0_14px_28px_-10px_rgba(27,76,64,0.35)] dark:border-[#B3E719] dark:bg-[#B3E719] dark:text-[#041410] dark:hover:bg-[#1B4C40] dark:hover:text-[#B3E719] dark:hover:shadow-[0_14px_28px_-10px_rgba(179,231,25,0.3)]"
             >
               <span>Need a Custom Platform?</span>
-              <ArrowRight className="h-4 w-4 text-[#B3E719] dark:text-[#041410]" />
+              <ArrowRight className="h-4 w-4 text-[#B3E719] transition-transform duration-300 group-hover:translate-x-0.5 dark:text-[#041410] dark:group-hover:text-[#B3E719]" />
             </Link>
           </div>
         </Container>
@@ -57,7 +57,7 @@ export default function ProductsDirectoryPage() {
         <Container>
           <Suspense
             fallback={
-              <div className="rounded-3xl border border-[#E4E7E5] bg-white p-10 text-center text-sm text-[#687B76]">
+              <div className="rounded-3xl border border-[#E2E8E5] bg-white p-10 text-center text-sm text-[#4A5D58] dark:border-white/10 dark:bg-[#09221B] dark:text-[#B5C9C2]">
                 Loading software directory...
               </div>
             }

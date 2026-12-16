@@ -4,15 +4,15 @@ const isDev = process.env.NODE_ENV !== "production";
 
 const cspDirectives = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://embed.tawk.to https://*.tawk.to https://cdn.jsdelivr.net`,
-  "style-src 'self' 'unsafe-inline' https://embed.tawk.to https://*.tawk.to https://fonts.googleapis.com",
-  "font-src 'self' data: https://fonts.gstatic.com https://embed.tawk.to https://*.tawk.to",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://embed.tawk.to https://*.tawk.to https://cdn.jsdelivr.net https://www.vbt.io https://*.vbt.io https://app.vbout.com https://*.vbout.com`,
+  "style-src 'self' 'unsafe-inline' https://embed.tawk.to https://*.tawk.to https://fonts.googleapis.com https://www.vbt.io https://*.vbt.io https://app.vbout.com https://*.vbout.com",
+  "font-src 'self' data: https://fonts.gstatic.com https://embed.tawk.to https://*.tawk.to https://www.vbt.io https://*.vbt.io https://*.vbout.com",
   "img-src 'self' data: blob: https:",
-  "connect-src 'self' https://embed.tawk.to https://*.tawk.to wss://*.tawk.to",
-  "frame-src 'self' https://embed.tawk.to https://*.tawk.to",
+  "connect-src 'self' https://embed.tawk.to https://*.tawk.to wss://*.tawk.to https://www.vbt.io https://*.vbt.io https://app.vbout.com https://*.vbout.com",
+  "frame-src 'self' https://embed.tawk.to https://*.tawk.to https://www.openstreetmap.org https://maps.google.com https://www.google.com https://www.vbt.io https://*.vbt.io https://app.vbout.com https://*.vbout.com",
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self'",
+  "form-action 'self' https://app.vbout.com https://*.vbout.com https://www.vbt.io https://*.vbt.io",
   "frame-ancestors 'self'",
 ].join("; ");
 

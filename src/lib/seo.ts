@@ -7,9 +7,11 @@ export const SITE_CONFIG = {
   description:
     "Uddokta Soft designs and engineers intelligent business software, independent SaaS products, and custom enterprise platforms that simplify complex workflows and help organizations grow with confidence.",
   url: "https://uddoktasoft.com",
-  email: "hello@uddoktasoft.com",
+  email: "sales@uddoktasoft.com",
   salesEmail: "sales@uddoktasoft.com",
-  phone: process.env.NEXT_PUBLIC_COMPANY_PHONE?.trim() || "",
+  phone: process.env.NEXT_PUBLIC_COMPANY_PHONE?.trim() || "+880-9696-046320",
+  whatsapp: "+8801851046320",
+  whatsappUrl: "https://wa.me/8801851046320",
   location: "Dhaka, Bangladesh (Global Remote Engineering)",
 };
 

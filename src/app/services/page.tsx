@@ -42,7 +42,7 @@ export default function ServicesPage() {
               <article
                 id={srv.slug}
                 key={srv.id}
-                className="scroll-mt-24 flex h-full flex-col justify-between rounded-3xl border border-[#E2E8E5] bg-[#F8FAF9]/75 p-7 transition-all hover:border-[#1B4C40]/35 hover:bg-white hover:shadow-[0_18px_44px_-18px_rgba(9,22,39,0.12)] dark:border-white/10 dark:bg-[#09221B] dark:hover:border-[#B3E719]/40"
+                className="scroll-mt-24 flex h-full flex-col justify-between rounded-3xl border border-[#E2E8E5] bg-[#F8FAF9]/75 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#1B4C40]/35 hover:bg-white hover:shadow-[0_18px_44px_-18px_rgba(9,22,39,0.12)] dark:border-white/10 dark:bg-[#09221B] dark:hover:border-[#B3E719]/45 dark:hover:bg-[#0D2B22]"
               >
                 <div>
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#091627] text-[#B3E719] dark:bg-[#B3E719] dark:text-[#041410]">

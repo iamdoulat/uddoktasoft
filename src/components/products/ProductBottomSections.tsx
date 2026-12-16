@@ -24,7 +24,7 @@ export function ProductBottomSections({
               {product.testimonials.map((t, idx) => (
                 <div
                   key={idx}
-                  className="rounded-3xl border border-[#E2E8E5] bg-white p-7 shadow-sm dark:border-white/10 dark:bg-[#09221B]"
+                  className="rounded-3xl border border-[#E2E8E5] bg-white p-7 shadow-sm transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:scale-[1.02] hover:border-[#1B4C40]/35 hover:shadow-[0_20px_44px_-16px_rgba(9,22,39,0.14)] dark:border-white/10 dark:bg-[#09221B] dark:hover:border-[#B3E719]/50 dark:hover:bg-[#0D2B22] dark:hover:shadow-[0_20px_44px_-14px_rgba(179,231,25,0.2)]"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <Quote className="h-6 w-6 text-[#1B4C40] dark:text-[#B3E719]" />
@@ -93,22 +93,22 @@ export function ProductBottomSections({
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
                 <Link
                   href={`/contact?product=${product.slug}&intent=get-started`}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#B3E719] px-7 py-3.5 text-sm font-bold text-[#091627] transition-all hover:-translate-y-0.5 hover:bg-[#a2d60d]"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#B3E719] px-7 py-3.5 text-sm font-bold text-[#091627] transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03] hover:bg-[#a2d60d] hover:shadow-lg"
                 >
                   <span>Get Started</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </Link>
 
                 <Link
                   href={`/contact?product=${product.slug}&intent=demo`}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-bold text-white hover:border-[#B3E719] hover:bg-white/15"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03] hover:border-[#B3E719] hover:bg-white/15"
                 >
                   <span>Request a Demo</span>
                 </Link>
 
                 <Link
                   href={`/contact?product=${product.slug}&intent=sales`}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3.5 text-sm font-bold text-white hover:bg-white/15"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03] hover:border-[#B3E719]/60 hover:bg-white/15"
                 >
                   <span>Contact Sales</span>
                 </Link>
@@ -118,10 +118,10 @@ export function ProductBottomSections({
                     href={product.websiteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full px-4 py-3 text-sm font-bold text-[#B3E719] hover:underline"
+                    className="group inline-flex items-center gap-1.5 rounded-full px-4 py-3 text-sm font-bold text-[#B3E719] transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10"
                   >
                     <span>Visit Live Website</span>
-                    <ArrowUpRight className="h-4 w-4" />
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
                 )}
               </div>
