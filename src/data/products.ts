@@ -1085,6 +1085,189 @@ export const products: SoftwareProduct[] = [
       "Password-less Multi Account Sharing Platform with AES-256 encrypted pools, 120s session telemetry, subscription management, and browser extension.",
     ogImage: "/products/masm.png",
   },
+
+  {
+    id: "prod-pos-software",
+    name: "POS Software",
+    slug: "pos-software",
+    tagline: "Small to Medium Business Management with POS",
+    shortDescription:
+      "All-in-one small and medium business management suite uniting POS billing, inventory, sales & purchase, bank & payments, contacts, chart of accounts, import & shipping, and cash flow analytics.",
+    fullDescription:
+      "POS Software gives small and medium businesses complete operational clarity from counter checkout to financial statements. Track total revenue, expenses, net profit, sales overview, cash flow analytics, recent customer invoices, inventory, import & shipping, and multi-currency tax compliance inside a responsive light & dark workspace.",
+    problemsSolved: [
+      "Disconnected point-of-sale billing, stock levels, and general accounting ledgers",
+      "Delayed visibility into daily net profit, cash flow trends, and customer balances",
+      "Manual WhatsApp/SMS/email order alerts, tax setup, and multi-currency invoicing",
+    ],
+    category: "Business Management Software",
+    tags: ["POS Billing", "Inventory", "Accounting", "Cash Flow"],
+    logo: "/logos/uddokta-soft-compact.png",
+    thumbnail: "/products/pos-software.png",
+    heroImage: "/products/pos-software.png",
+    screenshots: [
+      {
+        id: "pos-software-dash",
+        title: "POS Software — Executive & Cash Flow Dashboard",
+        caption:
+          "Live revenue, expense, net profit, sales overview bar chart, cash flow analytics, recent customer transactions, and quick POS drawer.",
+        category: "Dashboard",
+        image: "/products/pos-software.png",
+      },
+    ],
+    features: [
+      {
+        icon: "ShoppingCart",
+        title: "Fast POS Counter & Quick Billing",
+        description:
+          "Process walk-in and customer invoices rapidly with one-click POS access, multiple payment methods, and paid/due tracking.",
+      },
+      {
+        icon: "Boxes",
+        title: "Inventory, Sales & Purchase",
+        description:
+          "Control stock levels, supplier purchases, customer sales, and top-selling product performance automatically.",
+      },
+      {
+        icon: "BookOpen",
+        title: "Chart of Accounts & Cash Flow",
+        description:
+          "Built-in chart of accounts, bank & payments reconciliation, and real-time cash flow analytics.",
+      },
+      {
+        icon: "Truck",
+        title: "Import, Shipping & Contacts",
+        description:
+          "Track import shipments alongside structured customer and vendor contact ledgers.",
+      },
+      {
+        icon: "Bell",
+        title: "WhatsApp, SMS & Email Notifications",
+        description:
+          "Built-in WhatsApp, SMS, and Email settings dispatch automated invoice receipts and alerts cleanly.",
+      },
+      {
+        icon: "SunMoon",
+        title: "Multi-Currency, Tax & Dark Mode",
+        description:
+          "Configurable tax management, currency switching, language toggle, and eye-friendly dark & light workspace themes.",
+      },
+    ],
+    modules: [
+      {
+        name: "POS & Commercial Sales",
+        summary: "Counter checkout, walk-in billing, and purchase order management.",
+        capabilities: [
+          "Quick POS terminal & receipt generation",
+          "Sales & purchase order workflows",
+          "Recent sales status & top products tracking",
+        ],
+      },
+      {
+        name: "Inventory & Import Logistics",
+        summary: "End-to-end stock visibility from supplier shipment to counter sale.",
+        capabilities: [
+          "Real-time stock adjustments & alerts",
+          "Import & shipping coordination",
+          "Supplier & customer contact balances",
+        ],
+      },
+      {
+        name: "Finance, Tax & Settings",
+        summary: "Clean double-entry accounting and omnichannel notification controls.",
+        capabilities: [
+          "Chart of accounts, bank & payment methods",
+          "Cash flow analytics & revenue/expense reports",
+          "Tax rules, WhatsApp, SMS & Email configuration",
+        ],
+      },
+    ],
+    benefits: [
+      {
+        metricLabel: "Instant Profit View",
+        title: "Revenue, Expense & Net Profit at a Glance",
+        description:
+          "Business owners see daily cash flow, revenue growth, and recent transactions in seconds.",
+      },
+      {
+        metricLabel: "Unified Ops",
+        title: "POS Synced Directly to Accounts",
+        description:
+          "Every counter sale updates inventory, customer ledgers, and your chart of accounts cleanly.",
+      },
+      {
+        metricLabel: "SMB Ready",
+        title: "Multi-Currency & Tax Configurable",
+        description:
+          "Adapts cleanly to local or international retail and service businesses.",
+      },
+    ],
+    howItWorks: [
+      {
+        step: "01",
+        title: "Configure Store, Tax & Accounts",
+        description:
+          "Set your currency, tax rules, payment methods, chart of accounts, and notification channels.",
+      },
+      {
+        step: "02",
+        title: "Import Products & Contacts",
+        description:
+          "Add inventory items, opening stock, suppliers, and customer contacts.",
+      },
+      {
+        step: "03",
+        title: "Sell & Monitor Cash Flow",
+        description:
+          "Run daily POS billing and track revenue, net profit, and reports in real time.",
+      },
+    ],
+    securityHighlights: [
+      "Role-based permissions across cashiers, inventory clerks, and accountants",
+      "Traceable transaction numbering and payment audit logs",
+      "Encrypted transport and automated database backups",
+    ],
+    technologies: ["Next.js", "TypeScript", "Laravel", "MySQL", "Tailwind CSS"],
+    integrations: [
+      {
+        name: "WhatsApp, SMS & Email",
+        category: "Notifications",
+        description: "Built-in settings for customer receipt alerts and updates.",
+      },
+      {
+        name: "Payment Methods & Tax Engine",
+        category: "Finance",
+        description: "Configurable cash, card, bank, and multi-rate tax rules.",
+      },
+    ],
+    targetAudience: [
+      "Retail Shops & Boutiques",
+      "Small & Medium Wholesale Businesses",
+      "Multi-Currency Trading & Service Stores",
+      "Growing SMBs Replacing Spreadsheets",
+    ],
+    faqs: [
+      {
+        question: "Does POS Software include accounting and bank reconciliation?",
+        answer:
+          "Yes. Alongside POS billing and inventory, it includes Bank & Payments, Chart of Accounts, Cash Flow Analytics, and Tax Management.",
+      },
+      {
+        question: "Can we send invoice notifications via WhatsApp, SMS, or Email?",
+        answer:
+          "Yes. Dedicated WhatsApp, SMS, and Email configuration panels are built directly into System Settings.",
+      },
+    ],
+    demoUrl: "/contact?product=pos-software&intent=demo",
+    status: "Live",
+    featured: true,
+    popular: true,
+    accentColor: "#B3E719",
+    seoTitle: "POS Software — Small to Medium Business Management with POS | Uddokta Soft",
+    seoDescription:
+      "Small to Medium Business Management with POS featuring inventory, sales & purchase, chart of accounts, bank & payments, import shipping, and cash flow analytics.",
+    ogImage: "/products/pos-software.png",
+  },
 ];
 
 export function getProductBySlug(slug: string): SoftwareProduct | undefined {

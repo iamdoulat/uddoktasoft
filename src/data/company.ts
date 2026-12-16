@@ -52,6 +52,7 @@ export const supportedVerticals: SupportedVerticalItem[] = [
   { name: "School Management", suite: "iSchool", slug: "ischool", code: "EDU" },
   { name: "Indent & HR Payroll", suite: "Indenting Software", slug: "indenting-software", code: "IND" },
   { name: "Password-Less Access", suite: "MASM", slug: "masm", code: "IAM" },
+  { name: "POS & Business Ops", suite: "POS Software", slug: "pos-software", code: "POS" },
 ];
 
 export const ecosystemIntegrations: EcosystemIntegrationItem[] = [
@@ -85,7 +86,7 @@ export const companyOverview = {
 export const companyStats: CompanyStat[] = [
   {
     label: "Independent Products",
-    value: "6 Suites",
+    value: "7 Suites",
     note: "Active software products in our catalog",
   },
   {
@@ -239,7 +240,7 @@ export const homepageFaqs: FAQItem[] = [
   {
     question: "How do Uddokta Soft's independent software products work?",
     answer:
-      "Each product in our directory is a self-contained, production-engineered platform built and maintained by Uddokta Soft. You can adopt an individual suite—such as BipSMS, iSchool, iMadrasha, Indenting Software, E-Commerce, or MASM—as a managed SaaS subscription or dedicated deployment.",
+      "Each product in our directory is a self-contained, production-engineered platform built and maintained by Uddokta Soft. You can adopt an individual suite—such as BipSMS, iSchool, iMadrasha, Indenting Software, E-Commerce, MASM, or POS Software—as a managed SaaS subscription or dedicated deployment.",
   },
   {
     question: "Can we request a live product demonstration before committing?",

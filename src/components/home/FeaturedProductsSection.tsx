@@ -9,6 +9,7 @@ import { products } from "@/data/products";
 
 const filterCategories = [
   "All Featured",
+  "Business Management Software",
   "Communication Platforms",
   "Education Management Software",
   "ERP Solutions",

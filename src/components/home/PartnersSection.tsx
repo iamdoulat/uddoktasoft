@@ -39,7 +39,7 @@ export function PartnersSection() {
 
           <div className="inline-flex items-center gap-2 rounded-full border border-[#1B4C40]/20 bg-[#F8FAF9] px-3.5 py-1.5 text-[11px] font-medium text-[#4A5D58] dark:border-[#B3E719]/25 dark:bg-[#041410] dark:text-[#B5C9C2]">
             <Sparkles className="h-3.5 w-3.5 text-[#1B4C40] dark:text-[#B3E719]" />
-            <span>6 Active Software Suites • Multi-Tenant Cloud &amp; On-Premise Ready</span>
+            <span>7 Active Software Suites • Multi-Tenant Cloud &amp; On-Premise Ready</span>
           </div>
         </div>
       </Container>

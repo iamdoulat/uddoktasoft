@@ -159,7 +159,7 @@ export function Footer() {
               Software Products
             </h3>
             <ul className="mt-4 space-y-2.5">
-              {products.slice(0, 6).map((prod) => (
+              {products.map((prod) => (
                 <li key={prod.id}>
                   <Link
                     href={`/products/${prod.slug}`}

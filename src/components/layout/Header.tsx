@@ -151,7 +151,7 @@ export function Header() {
                                     </Link>
                                   </div>
                                   <div className="grid grid-cols-2 gap-2.5">
-                                    {products.slice(0, 6).map((prod) => (
+                                    {products.map((prod) => (
                                       <Link
                                         key={prod.id}
                                         href={`/products/${prod.slug}`}

@@ -17,6 +17,10 @@ import { products } from "@/data/products";
 
 const heroShowcaseTabs = products;
 
+const tabShortNames: Record<string, string> = {
+  "pos-software": "POS",
+};
+
 interface HeroSlogan {
   lines: [string, string, string];
   highlightWord: string;
@@ -217,7 +221,7 @@ export function HeroSection() {
               <div className="flex items-center gap-2.5">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1B4C40] dark:text-[#B3E719]" />
                 <span className="text-xs font-semibold text-[#091627] dark:text-[#E2EFEA]">
-                  6 Independent SaaS Suites
+                  7 Independent SaaS Suites
                 </span>
               </div>
               <div className="flex items-center gap-2.5">
@@ -286,7 +290,7 @@ export function HeroSection() {
                         : "bg-[#F1F5F3] text-[#4A5D58] hover:bg-[#E2E8E5] dark:bg-[#0D2B22] dark:text-[#B5C9C2] dark:hover:bg-white/10"
                     }`}
                   >
-                    {item.name}
+                    {tabShortNames[item.slug] ?? item.name}
                   </button>
                 ))}
               </div>

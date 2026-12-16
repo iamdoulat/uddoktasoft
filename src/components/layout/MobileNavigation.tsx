@@ -140,7 +140,7 @@ export function MobileNavigation({
                               className="overflow-hidden pl-4"
                             >
                               <div className="mt-1 space-y-1 border-l-2 border-[#B3E719] pl-3 pb-2">
-                                {products.slice(0, 6).map((prod) => (
+                                {products.map((prod) => (
                                   <Link
                                     key={prod.id}
                                     href={`/products/${prod.slug}`}
