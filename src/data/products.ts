@@ -1,0 +1,1106 @@
+import type { SoftwareProduct } from "@/types/product";
+
+export const products: SoftwareProduct[] = [
+  {
+    id: "prod-bipsms",
+    name: "BipSMS",
+    slug: "bipsms",
+    tagline: "Every Customer Conversation, on Every Channel.",
+    shortDescription:
+      "Omnichannel messaging, campaign automation, and unified customer inbox spanning WhatsApp, SMS, Email, Facebook, Instagram, Telegram, Google Business, and Website Widget.",
+    fullDescription:
+      "BipSMS unifies customer conversations and outbound campaign pipelines inside a single workspace. Track delivery rates, manage contacts and teams, automate multi-channel flows, and monitor busiest engagement hours without switching between fragmented tools.",
+    problemsSolved: [
+      "Customer inquiries scattered across WhatsApp, Messenger, Instagram, Telegram, Email, and SMS",
+      "Delayed campaign response visibility and missed unassigned conversations",
+      "Lack of unified team roles, API keys, and audit logs across messaging channels",
+    ],
+    category: "Communication Platforms",
+    tags: ["Omnichannel", "SMS & WhatsApp", "Campaigns", "Live Inbox"],
+    logo: "/logos/uddokta-soft-compact.png",
+    thumbnail: "/products/bipsms.png",
+    heroImage: "/products/bipsms.png",
+    screenshots: [
+      {
+        id: "bipsms-dash",
+        title: "BipSMS Omnichannel Command Workspace",
+        caption:
+          "Live delivery metrics, multi-channel message volume charts, busiest hours heatmap, and quick campaign actions.",
+        category: "Dashboard",
+        image: "/products/bipsms.png",
+      },
+    ],
+    features: [
+      {
+        icon: "MessageSquare",
+        title: "Unified Omnichannel Inbox",
+        description:
+          "Handle WhatsApp, Email, Facebook, Instagram, Telegram, Threads, Google Business, and Website Widget conversations in one view.",
+      },
+      {
+        icon: "Send",
+        title: "Multi-Channel Campaigns & Flows",
+        description:
+          "Schedule targeted SMS and omnichannel broadcasts with automated workflow triggers and delivery logs.",
+      },
+      {
+        icon: "BarChart3",
+        title: "Channel Telemetry & Busiest Hours",
+        description:
+          "Monitor messages sent, failed deliveries, contact growth, and peak customer activity windows in real time.",
+      },
+      {
+        icon: "Users",
+        title: "Contacts, Groups & Team Roles",
+        description:
+          "Organize audience segments with tags and groups while assigning role-based permissions across support agents.",
+      },
+      {
+        icon: "KeyRound",
+        title: "REST API Keys & Automation",
+        description:
+          "Connect external apps and e-commerce checkouts directly to BipSMS channels using scoped API credentials.",
+      },
+      {
+        icon: "ShieldCheck",
+        title: "Activity Audit & Setup Checks",
+        description:
+          "Built-in workspace setup verification and activity logs keep every agent action accountable.",
+      },
+    ],
+    modules: [
+      {
+        name: "Messaging & Channels",
+        summary: "Central hub for connecting and routing every customer communication channel.",
+        capabilities: [
+          "WhatsApp, SMS Gateway & Email relays",
+          "Facebook, Instagram & Google Business",
+          "Telegram, Threads & Embeddable Website Widget",
+        ],
+      },
+      {
+        name: "Campaigns & Automation",
+        summary: "Visual flow builder and campaign runner with status tracking.",
+        capabilities: [
+          "Audience segmentation by groups and tags",
+          "Automated follow-up & notification flows",
+          "Delivery rate & failure diagnostics",
+        ],
+      },
+      {
+        name: "Workspace Governance",
+        summary: "Enterprise controls for teams, forms, files, and API access.",
+        capabilities: [
+          "Role-based access & agent assignment",
+          "Unassigned conversation alerts",
+          "Activity log & workspace credit monitoring",
+        ],
+      },
+    ],
+    benefits: [
+      {
+        metricLabel: "Inbox Consolidation",
+        title: "One Workspace Across 8+ Channels",
+        description:
+          "Teams respond faster when social DMs, WhatsApp chats, and web widget inquiries land in a single queue.",
+      },
+      {
+        metricLabel: "Campaign Clarity",
+        title: "Real-Time Delivery Observability",
+        description:
+          "Spot delivery drops, unassigned threads, and peak engagement hours without manual exports.",
+      },
+      {
+        metricLabel: "API Ready",
+        title: "Developer-Friendly Automation",
+        description:
+          "Trigger transactional alerts and OTP notifications cleanly via scoped API keys.",
+      },
+    ],
+    howItWorks: [
+      {
+        step: "01",
+        title: "Connect Channels",
+        description:
+          "Link your WhatsApp, SMS gateway, email, social pages, and website chat widget.",
+      },
+      {
+        step: "02",
+        title: "Organize Teams & Contacts",
+        description:
+          "Import customer contacts, define groups and tags, and assign agent roles.",
+      },
+      {
+        step: "03",
+        title: "Launch Flows & Track Results",
+        description:
+          "Run automated campaigns and resolve live conversations with full analytics.",
+      },
+    ],
+    securityHighlights: [
+      "Role-based workspace permissions and team access isolation",
+      "Scoped API keys with workspace-level activity audit logs",
+      "Encrypted transport and structured delivery status tracking",
+    ],
+    technologies: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Redis"],
+    integrations: [
+      {
+        name: "WhatsApp & SMS Gateways",
+        category: "Messaging",
+        description: "Two-way WhatsApp conversations and mobile SMS gateway sync.",
+      },
+      {
+        name: "Meta & Google Business",
+        category: "Social Channels",
+        description: "Direct Facebook, Instagram, and Google Business messaging.",
+      },
+      {
+        name: "Telegram & Webhooks",
+        category: "Automation",
+        description: "Bot messaging and REST API integration for custom apps.",
+      },
+    ],
+    targetAudience: [
+      "E-Commerce & Retail Support Teams",
+      "SaaS & Digital Service Businesses",
+      "Educational & Healthcare Helpdesks",
+      "Marketing & Customer Operations Teams",
+    ],
+    faqs: [
+      {
+        question: "Which messaging channels does BipSMS support?",
+        answer:
+          "BipSMS supports WhatsApp, SMS, Email, Facebook, Instagram, Telegram, Threads, Google Business, and an embeddable Website Widget inside one workspace.",
+      },
+      {
+        question: "Can multiple support agents manage conversations simultaneously?",
+        answer:
+          "Yes. Workspaces support multiple members, configurable teams, role permissions, and unassigned conversation tracking.",
+      },
+    ],
+    demoUrl: "/contact?product=bipsms&intent=demo",
+    status: "Live",
+    featured: true,
+    popular: true,
+    accentColor: "#B3E719",
+    seoTitle: "BipSMS — Every Customer Conversation, on Every Channel | Uddokta Soft",
+    seoDescription:
+      "BipSMS unifies WhatsApp, SMS, Email, social channels, campaigns, and live customer conversations in one omnichannel platform.",
+    ogImage: "/products/bipsms.png",
+  },
+
+  {
+    id: "prod-ecommerce",
+    name: "E-Commerce",
+    slug: "ecommerce",
+    tagline: "Faster Modern E-Commerce Website.",
+    shortDescription:
+      "High-speed modern e-commerce storefront featuring category browsing, live search, promotional campaigns, wishlist & cart flows, order tracking, and light/dark themes.",
+    fullDescription:
+      "Uddokta Soft E-Commerce delivers a fast, conversion-focused online shopping experience built for modern retail brands. Customers can browse structured categories, discover trending brands, apply campaign offers, save wishlist items, and track orders effortlessly across desktop and mobile.",
+    problemsSolved: [
+      "Slow, bloated storefronts that hurt mobile conversion and search discovery",
+      "Cluttered category navigation making large electronics or retail catalogs hard to browse",
+      "Missing real-time order tracking, wishlist, and direct WhatsApp customer support hooks",
+    ],
+    category: "SaaS Applications",
+    tags: ["E-Commerce", "Storefront", "Campaigns", "Order Tracking"],
+    logo: "/logos/uddokta-soft-compact.png",
+    thumbnail: "/products/e-commerce.png",
+    heroImage: "/products/e-commerce.png",
+    screenshots: [
+      {
+        id: "ecommerce-storefront",
+        title: "Modern High-Speed E-Commerce Storefront",
+        caption:
+          "Structured category tree, predictive search bar, hero campaign slider, brand filters, and instant cart/wishlist access.",
+        category: "Interface",
+        image: "/products/e-commerce.png",
+      },
+    ],
+    features: [
+      {
+        icon: "ShoppingBag",
+        title: "Category Tree & Brand Discovery",
+        description:
+          "Clean multi-level category navigation and popular category carousels help shoppers reach products in seconds.",
+      },
+      {
+        icon: "Search",
+        title: "Instant Catalog Search & AI Finder",
+        description:
+          "Responsive search bar and smart product discovery filters minimize zero-result searches.",
+      },
+      {
+        icon: "Tag",
+        title: "Campaigns & Flash Offers",
+        description:
+          "Built-in announcement strips, promotional banners, and dedicated campaign sections highlight seasonal deals.",
+      },
+      {
+        icon: "Truck",
+        title: "Live Order Tracking & Account Portal",
+        description:
+          "Customers can track order fulfillment status, manage saved addresses, and revisit wishlist items.",
+      },
+      {
+        icon: "Headphones",
+        title: "WhatsApp & Hotline Integration",
+        description:
+          "One-click WhatsApp support and live chat widget hooks let shoppers confirm product specs before buying.",
+      },
+      {
+        icon: "SunMoon",
+        title: "Responsive Light & Dark Mode",
+        description:
+          "Polished mobile-first storefront layout with seamless light/dark switching and currency display.",
+      },
+    ],
+    modules: [
+      {
+        name: "Storefront & Merchandising",
+        summary: "Visual catalog presentation built for speed and conversion.",
+        capabilities: [
+          "All-categories sidebar & popular category icons",
+          "Hero campaign carousel & trending badges",
+          "Brand directory & attribute filtering",
+        ],
+      },
+      {
+        name: "Cart, Wishlist & Checkout",
+        summary: "Frictionless shopping cart and account checkout experience.",
+        capabilities: [
+          "Persistent wishlist & mini-cart drawer",
+          "Promo notices & multi-currency display",
+          "Customer account & order history",
+        ],
+      },
+      {
+        name: "Support & Fulfillment",
+        summary: "Post-purchase visibility and pre-sale customer assistance.",
+        capabilities: [
+          "Self-service order tracking page",
+          "WhatsApp & live chat support integration",
+          "SEO-ready product URLs and metadata",
+        ],
+      },
+    ],
+    benefits: [
+      {
+        metricLabel: "Speed First",
+        title: "Snappy Browsing on Every Device",
+        description:
+          "Optimized storefront rendering keeps product pages fast on mobile networks.",
+      },
+      {
+        metricLabel: "Catalog Clarity",
+        title: "Structured Search & Category Navigation",
+        description:
+          "Shoppers locate accessories, gadgets, and home appliances without endless scrolling.",
+      },
+      {
+        metricLabel: "Built-In Trust",
+        title: "Transparent Tracking & Live Support",
+        description:
+          "Order tracking and direct WhatsApp assistance reduce pre-purchase hesitation.",
+      },
+    ],
+    howItWorks: [
+      {
+        step: "01",
+        title: "Import Catalog & Categories",
+        description:
+          "Structure product categories, brands, pricing, and rich media galleries.",
+      },
+      {
+        step: "02",
+        title: "Configure Campaigns & Payments",
+        description:
+          "Publish hero sliders, seasonal offers, currency rules, and checkout gateways.",
+      },
+      {
+        step: "03",
+        title: "Launch & Fulfill Orders",
+        description:
+          "Accept orders with automated order tracking and direct customer support.",
+      },
+    ],
+    securityHighlights: [
+      "HTTPS transport and hardened HTTP security headers",
+      "Validated checkout payloads and role-separated admin controls",
+      "Protected customer order lookups and account sessions",
+    ],
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL"],
+    integrations: [
+      {
+        name: "WhatsApp Support",
+        category: "Customer Care",
+        description: "Direct pre-sales and order inquiry routing.",
+      },
+      {
+        name: "Payment & Courier Hooks",
+        category: "Fulfillment",
+        description: "Adaptable checkout gateway and parcel tracking connectors.",
+      },
+    ],
+    targetAudience: [
+      "Consumer Electronics & Gadget Retailers",
+      "Multi-Category Online Stores",
+      "Direct-to-Consumer Brands",
+      "Wholesale & Distribution Storefronts",
+    ],
+    faqs: [
+      {
+        question: "Does the E-Commerce platform support mobile devices and dark mode?",
+        answer:
+          "Yes. The storefront is built mobile-first with responsive category drawers, touch-friendly product cards, and built-in light/dark mode.",
+      },
+      {
+        question: "Can it integrate with our existing ERP or messaging tools?",
+        answer:
+          "Yes. It can connect cleanly with inventory pipelines, WhatsApp support, and omnichannel tools like BipSMS.",
+      },
+    ],
+    demoUrl: "/contact?product=ecommerce&intent=demo",
+    status: "Live",
+    featured: true,
+    popular: true,
+    accentColor: "#1B4C40",
+    seoTitle: "E-Commerce — Faster Modern E-Commerce Website | Uddokta Soft",
+    seoDescription:
+      "Faster modern e-commerce storefront with category browsing, smart search, campaign banners, order tracking, and mobile responsiveness.",
+    ogImage: "/products/e-commerce.png",
+  },
+
+  {
+    id: "prod-imadrasha",
+    name: "iMadrasha",
+    slug: "imadrasha",
+    tagline: "Modern Madrasha Management Software.",
+    shortDescription:
+      "Bilingual Bangla & English Madrasha ERP covering Talimat & Nesab, Sabak/Tamrin, Hifzul Quran tracking, Imtihan exams, Shahriyah & Khoraki fees, and Donations.",
+    fullDescription:
+      "iMadrasha is purpose-built around the real academic, residential, and financial workflows of Qawmi and Alia madrashas. From Talimat & Nesab planning, daily Sabak/Tamrin/Mutalaa logs, and Hifzul Quran supervision to Shahriyah/Khoraki fee collection and Sadakah/Lillah donation accounts, every department operates in Bangla or English.",
+    problemsSolved: [
+      "Generic school ERPs lacking Hifzul Quran para tracking, Sabak/Tamrin, and Khoraki workflows",
+      "Manual paper ledgers for Shahriyah fees, boarding meals, and Lillah/donation funds",
+      "Lack of bilingual Bangla-first interfaces for teachers, nazims, and guardians",
+    ],
+    category: "Education Management Software",
+    tags: ["Bilingual BN/EN", "Hifz & Talimat", "Shahriyah & Khoraki", "PWA App"],
+    logo: "/logos/uddokta-soft-compact.png",
+    thumbnail: "/products/imadrasha.png",
+    heroImage: "/products/imadrasha.png",
+    screenshots: [
+      {
+        id: "imadrasha-dash",
+        title: "iMadrasha Bilingual Admin Dashboard",
+        caption:
+          "Bangla & English administrative overview covering fees pending, staff & student attendance, financial charts, and Talimat modules.",
+        category: "Dashboard",
+        image: "/products/imadrasha.png",
+      },
+    ],
+    features: [
+      {
+        icon: "BookOpen",
+        title: "Talimat, Nesab & Lesson Plans",
+        description:
+          "Manage Marhala/Jamats, curriculum schedules, kitab allocations, and structured academic sessions.",
+      },
+      {
+        icon: "ScrollText",
+        title: "Sabak, Tamrin & Hifzul Quran",
+        description:
+          "Track daily Sabak, Sabaki, Amukhta, Hifz milestones, and student revision evaluations cleanly.",
+      },
+      {
+        icon: "Wallet",
+        title: "Shahriyah, Khoraki & Donation Accounts",
+        description:
+          "Separate general fees, boarding Khoraki charges, and general/Lillah income-expense ledgers accurately.",
+      },
+      {
+        icon: "Award",
+        title: "Imtihan & Online Question Bank",
+        description:
+          "Handle written exam schedules, mark entry, merit positions, and online assessment banks.",
+      },
+      {
+        icon: "CalendarCheck",
+        title: "Student & Teacher Attendance",
+        description:
+          "Monitor daily presence, approved leave requests, and residential hall rosters in real time.",
+      },
+      {
+        icon: "Smartphone",
+        title: "Bilingual & Installable PWA App",
+        description:
+          "Switch seamlessly between Bangla and English and install as a fast standalone desktop/mobile app.",
+      },
+    ],
+    modules: [
+      {
+        name: "Talimat & Hifzul Quran",
+        summary: "Dedicated academic supervision tools tailored for madrasha education.",
+        capabilities: [
+          "Marhala & Nesab academic planning",
+          "Daily Sabak, Tamrin & Mutalaa tracking",
+          "Hifzul Quran memorization & revision logs",
+        ],
+      },
+      {
+        name: "Imtihan & Question Bank",
+        summary: "End-to-end examination workflows and automated results.",
+        capabilities: [
+          "Term exam scheduling & admit cards",
+          "Subject marks & automated grade tabulation",
+          "Online exam & question bank module",
+        ],
+      },
+      {
+        name: "Shahriyah, Khoraki & Baitul Mal",
+        summary: "Transparent accounting for institutional fees and charitable funds.",
+        capabilities: [
+          "Monthly Shahriyah & Khoraki billing",
+          "Donor/Iyanat & Lillah fund receipts",
+          "Monthly collection vs expense analytics",
+        ],
+      },
+    ],
+    benefits: [
+      {
+        metricLabel: "Native Terminology",
+        title: "Built Around Madrasha Workflows",
+        description:
+          "Teachers and clerks work directly with familiar Talimat, Sabak, Khoraki, and Imtihan concepts.",
+      },
+      {
+        metricLabel: "Fund Clarity",
+        title: "Audit-Ready Fee & Donation Ledgers",
+        description:
+          "Every receipt, monthly fee, and welfare disbursement stays organized for committee review.",
+      },
+      {
+        metricLabel: "BN / EN Switch",
+        title: "Full Bangla & English Support",
+        description:
+          "Administrators can operate comfortably in Bangla or switch to English at any time.",
+      },
+    ],
+    howItWorks: [
+      {
+        step: "01",
+        title: "Configure Jamats & Fee Heads",
+        description:
+          "Set up academic sessions, departments, Shahriyah/Khoraki rules, and fund ledgers.",
+      },
+      {
+        step: "02",
+        title: "Onboard Students & Ustads",
+        description:
+          "Import student records, residential details, and teacher assignments.",
+      },
+      {
+        step: "03",
+        title: "Manage Daily Talimat & Accounts",
+        description:
+          "Track attendance, Sabak/Hifz progress, receipts, and Imtihan results from one dashboard.",
+      },
+    ],
+    securityHighlights: [
+      "Role-isolated access for Muhtamim, Nazim-e-Talimat, and Accountants",
+      "Immutable financial receipt numbering and audit history",
+      "Daily encrypted database backups",
+    ],
+    technologies: ["Next.js", "TypeScript", "Laravel", "MySQL", "Tailwind CSS"],
+    integrations: [
+      {
+        name: "SMS & Guardian Notifications",
+        category: "Messaging",
+        description: "Send absence alerts, fee receipts, and exam notices to parents.",
+      },
+    ],
+    targetAudience: [
+      "Qawmi & Alia Madrashas",
+      "Hifzul Quran & Residential Institutes",
+      "Darul Uloom & Education Boards",
+    ],
+    faqs: [
+      {
+        question: "Does iMadrasha support full Bangla interface and reports?",
+        answer:
+          "Yes. iMadrasha supports both Bangla (BN) and English (EN) across navigation, dashboards, fee receipts, and academic reports.",
+      },
+      {
+        question: "Can we track Lillah / Iyanat funds separately from student fees?",
+        answer:
+          "Yes. General tuition/Khoraki fees and Lillah/donation income-expense ledgers are tracked cleanly.",
+      },
+    ],
+    demoUrl: "/contact?product=imadrasha&intent=demo",
+    status: "Live",
+    featured: true,
+    popular: false,
+    accentColor: "#1B4C40",
+    seoTitle: "iMadrasha — Modern Madrasha Management Software | Uddokta Soft",
+    seoDescription:
+      "Modern Madrasha Management Software in Bangla & English with Talimat, Hifzul Quran, Sabak/Tamrin, Imtihan, and Shahriyah/Khoraki accounts.",
+    ogImage: "/products/imadrasha.png",
+  },
+
+  {
+    id: "prod-ischool",
+    name: "iSchool",
+    slug: "ischool",
+    tagline: "Modern School Management Software.",
+    shortDescription:
+      "Complete school ERP unifying Front Office, Student Information, Academics, Lesson Plans, Attendance, Online Exams, Homework, Fees Collection, HR, and Finance.",
+    fullDescription:
+      "iSchool streamlines everyday academic and administrative operations for modern primary schools, high schools, and colleges. Staff get instant visibility into fees awaiting payment, daily student and staff attendance, converted admission leads, online examinations, homework assignments, and monthly income vs expense distribution.",
+    problemsSolved: [
+      "Disconnected registers across admissions, attendance, homework, exams, and accounts",
+      "Time-consuming fee receipt reconciliation and overdue tuition follow-ups",
+      "Lack of real-time administrative KPIs for principals and school trust boards",
+    ],
+    category: "Education Management Software",
+    tags: ["School ERP", "Fees & Finance", "Online Exams", "HR & Attendance"],
+    logo: "/logos/uddokta-soft-compact.png",
+    thumbnail: "/products/ischool.png",
+    heroImage: "/products/ischool.png",
+    screenshots: [
+      {
+        id: "ischool-dash",
+        title: "iSchool Executive & Academic Dashboard",
+        caption:
+          "Real-time KPI cards for awaiting fees, approved leaves, attendance, converted admission leads, and monthly finance distribution.",
+        category: "Dashboard",
+        image: "/products/ischool.png",
+      },
+    ],
+    features: [
+      {
+        icon: "GraduationCap",
+        title: "Student Information & Front Office",
+        description:
+          "Manage admission inquiries, converted leads, student profiles, class sections, and session promotions.",
+      },
+      {
+        icon: "BookOpen",
+        title: "Academics, Lesson Plans & Homework",
+        description:
+          "Organize class timetables, subject syllabi, teacher lesson plans, and daily homework tracking.",
+      },
+      {
+        icon: "ClipboardCheck",
+        title: "Examinations & Online Tests",
+        description:
+          "Conduct offline term exams and online examinations with automated result calculation.",
+      },
+      {
+        icon: "Wallet",
+        title: "Fees Collection, Income & Expenses",
+        description:
+          "Track fees awaiting payment, generate instant receipts, and monitor monthly finance distribution.",
+      },
+      {
+        icon: "Users",
+        title: "Human Resource & Leave Approvals",
+        description:
+          "Track daily staff presence, approve staff and student leaves, and manage school payroll.",
+      },
+      {
+        icon: "Smartphone",
+        title: "Installable iSchool PWA App",
+        description:
+          "Supports multi-language switching and one-click app installation for fast desktop and mobile access.",
+      },
+    ],
+    modules: [
+      {
+        name: "Admissions & Student Core",
+        summary: "From front-office enquiry capture to alumni records.",
+        capabilities: [
+          "Front office inquiry & lead conversion",
+          "Student profiles, guardians & IDs",
+          "Session promotion & transfer certificates",
+        ],
+      },
+      {
+        name: "Classroom, Homework & Exams",
+        summary: "Structured tools for teachers and academic coordinators.",
+        capabilities: [
+          "Lesson plan & syllabus tracking",
+          "Daily attendance & leave workflows",
+          "Offline & online examination portals",
+        ],
+      },
+      {
+        name: "Finance & Human Resource",
+        summary: "Clean institutional bookkeeping and staff administration.",
+        capabilities: [
+          "Fee categories, invoices & due tracking",
+          "Income & expense ledger categorization",
+          "Staff directory, attendance & leave approvals",
+        ],
+      },
+    ],
+    benefits: [
+      {
+        metricLabel: "Full Visibility",
+        title: "Instant Daily Campus Snapshot",
+        description:
+          "Principals see attendance, pending fees, and leave approvals within seconds of opening iSchool.",
+      },
+      {
+        metricLabel: "Financial Control",
+        title: "Accurate Fee & Expense Tracking",
+        description:
+          "Visual finance charts eliminate guesswork on monthly collections versus operating expenses.",
+      },
+      {
+        metricLabel: "Zero Friction",
+        title: "Multi-Language & Installable App",
+        description:
+          "Switch languages effortlessly and install iSchool directly onto staff devices.",
+      },
+    ],
+    howItWorks: [
+      {
+        step: "01",
+        title: "Set Academic Session & Classes",
+        description:
+          "Define classes, sections, subjects, and fee schedules for the current academic year.",
+      },
+      {
+        step: "02",
+        title: "Import Students & Teachers",
+        description:
+          "Upload existing student and HR rosters and assign role-based permissions.",
+      },
+      {
+        step: "03",
+        title: "Run Daily Operations Seamlessly",
+        description:
+          "Record attendance, publish lesson plans, collect fees, and generate exam reports.",
+      },
+    ],
+    securityHighlights: [
+      "Role-scoped dashboards for Admin, Teachers, Accountants, and Front Office",
+      "Encrypted transport and session controls",
+      "Automated backups and audit trails on fee edits",
+    ],
+    technologies: ["Next.js", "TypeScript", "Laravel", "MySQL", "Tailwind CSS"],
+    integrations: [
+      {
+        name: "SMS & Email Alerts",
+        category: "Communication",
+        description: "Send attendance, fee reminder, and exam notifications to parents.",
+      },
+      {
+        name: "Payment Gateways",
+        category: "Finance",
+        description: "Optional online tuition collection and receipt verification.",
+      },
+    ],
+    targetAudience: [
+      "Primary & Secondary Schools",
+      "Colleges & Kindergarten Academies",
+      "Multi-Campus Educational Trusts",
+    ],
+    faqs: [
+      {
+        question: "Can we migrate student lists from spreadsheets into iSchool?",
+        answer:
+          "Yes. iSchool supports structured spreadsheet imports so you can onboard students, staff, and fee balances cleanly.",
+      },
+      {
+        question: "Does iSchool support both offline and online exams?",
+        answer:
+          "Yes. Both traditional mark-based Examinations and Online Examinations modules are included.",
+      },
+    ],
+    demoUrl: "/contact?product=ischool&intent=demo",
+    status: "Live",
+    featured: true,
+    popular: true,
+    accentColor: "#B3E719",
+    seoTitle: "iSchool — Modern School Management Software | Uddokta Soft",
+    seoDescription:
+      "Modern School Management Software covering Admissions, Academics, Lesson Plans, Attendance, Exams, Homework, Fees Collection, and HR.",
+    ogImage: "/products/ischool.png",
+  },
+
+  {
+    id: "prod-indenting",
+    name: "Indenting Software",
+    slug: "indenting-software",
+    tagline: "Indent Management Software with Payroll Mobile App.",
+    shortDescription:
+      "Complete Indenting & L/C Management System for import-export houses, bundled with T/T & L/C trackers, shipments, commissions, inventory, and a companion HR/Payroll mobile app.",
+    fullDescription:
+      "Indenting Software is engineered for indenting firms, international trading agencies, and industrial machinery distributors. Track total L/Cs opened, USD L/C values, upcoming and latest shipments, deferred payment milestones, quotations, supplier commissions, and warranties in the web portal—paired with a native-feel mobile app for employee check-in/out, leave, and payroll.",
+    problemsSolved: [
+      "Tracking L/C expiry dates, deferred payments, and shipments across dozens of spreadsheets",
+      "Manual calculation of supplier commissions, proforma invoices (PIs), and beneficiary brand values",
+      "Disconnected field/office HR attendance and payroll processing",
+    ],
+    category: "ERP Solutions",
+    tags: ["L/C & T/T Tracking", "Shipments", "Commissions", "Payroll Mobile App"],
+    logo: "/logos/uddokta-soft-compact.png",
+    thumbnail: "/products/indenting-software.png",
+    heroImage: "/products/indenting-software.png",
+    screenshots: [
+      {
+        id: "indenting-dash",
+        title: "Indenting Portal & Mobile Payroll Companion",
+        caption:
+          "Side-by-side L/C & Shipment overview with beneficiary distribution analytics and the mobile HRM/Payroll attendance app.",
+        category: "Dashboard",
+        image: "/products/indenting-software.png",
+      },
+    ],
+    features: [
+      {
+        icon: "Ship",
+        title: "T/T & L/C Lifecycle Management",
+        description:
+          "Track opened L/Cs, USD values, linked PIs, L/C expiry alerts, and deferred payment schedules.",
+      },
+      {
+        icon: "PackageCheck",
+        title: "Upcoming & Latest Shipment Tracking",
+        description:
+          "Monitor shipment done status, pending payments, and beneficiary brand value distributions.",
+      },
+      {
+        icon: "FileSpreadsheet",
+        title: "Quotations, Invoices & Commissions",
+        description:
+          "Issue client quotations and commercial invoices while tracking supplier/applicant commission payouts.",
+      },
+      {
+        icon: "Smartphone",
+        title: "Companion HR & Payroll Mobile App",
+        description:
+          "Employees clock In/Out, log break times, view attendance summaries, apply for leave, and access payroll on mobile.",
+      },
+      {
+        icon: "Boxes",
+        title: "Accounts, Inventory & Demo M/C",
+        description:
+          "Manage inventory, accounts, demo machinery allocations, warranty claims, and client projects.",
+      },
+      {
+        icon: "ShieldCheck",
+        title: "Suppliers, Applicants & Audit Trail",
+        description:
+          "Maintain structured supplier and buyer applicant directories with full financial traceability.",
+      },
+    ],
+    modules: [
+      {
+        name: "T/T & L/C Operations",
+        summary: "End-to-end import letter of credit and shipment pipeline tracking.",
+        capabilities: [
+          "Total T/T & L/C list & linked PIs",
+          "Upcoming shipments & L/C expiry tracker",
+          "Payment pending & deferred payment tracker",
+        ],
+      },
+      {
+        name: "Commercial & Machinery",
+        summary: "Sales, commission, inventory, and after-sales tracking.",
+        capabilities: [
+          "Quotations, invoices & commission ledger",
+          "Accounts, inventory & demo M/C management",
+          "Warranty & project delivery tracking",
+        ],
+      },
+      {
+        name: "HRM & Payroll Mobile Suite",
+        summary: "Seamless mobile attendance, leave, and salary management.",
+        capabilities: [
+          "Mobile check-in/check-out & break tracker",
+          "Pending leave & attendance approval flows",
+          "Automated monthly payroll & payslips",
+        ],
+      },
+    ],
+    benefits: [
+      {
+        metricLabel: "Zero Missed Deadlines",
+        title: "Proactive L/C Expiry & Shipment Alerts",
+        description:
+          "Keep multi-million-dollar L/C pipelines, deferred payments, and PIs visible on one screen.",
+      },
+      {
+        metricLabel: "Mobile Workforce",
+        title: "Field & Office Attendance Sync",
+        description:
+          "Sales engineers and office staff check in via mobile and feed directly into monthly payroll.",
+      },
+      {
+        metricLabel: "Complete Ledger",
+        title: "Unified Commissions & Accounts",
+        description:
+          "Reconcile beneficiary brand volumes, supplier commissions, and warranties without Excel chaos.",
+      },
+    ],
+    howItWorks: [
+      {
+        step: "01",
+        title: "Register Suppliers & Applicants",
+        description:
+          "Set up buyer applicants, international principals, brands, and employee profiles.",
+      },
+      {
+        step: "02",
+        title: "Track PIs, L/Cs & Shipments",
+        description:
+          "Log proforma invoices, open L/Cs/T/Ts, and monitor payment and shipment milestones.",
+      },
+      {
+        step: "03",
+        title: "Automate Commissions & Payroll",
+        description:
+          "Close settlements and run monthly HR payroll synced from the mobile app.",
+      },
+    ],
+    securityHighlights: [
+      "Role-based visibility across Commercial, Accounts, and HR departments",
+      "Encrypted multi-currency financial and L/C document records",
+      "Audit logs on payment, commission, and payroll approvals",
+    ],
+    technologies: ["Next.js", "TypeScript", "Laravel", "MySQL", "React Native"],
+    integrations: [
+      {
+        name: "Mobile HR Companion",
+        category: "Mobile App",
+        description: "Real-time sync between field check-ins, leave requests, and payroll.",
+      },
+    ],
+    targetAudience: [
+      "Indenting Houses & Buying Agents",
+      "Industrial Machinery & Textile Importers",
+      "L/C-Driven Trading & Engineering Firms",
+    ],
+    faqs: [
+      {
+        question: "Does it track both T/T and L/C transactions alongside PIs?",
+        answer:
+          "Yes. You can link PIs to T/T and L/C records, monitor expiry dates, deferred payments, and view USD value breakdowns by brand.",
+      },
+      {
+        question: "Is the Payroll Mobile App included with Indenting Software?",
+        answer:
+          "Yes. The mobile app provides employee Check In/Out, break tracking, leave approvals, and payroll access synced to the portal.",
+      },
+    ],
+    demoUrl: "/contact?product=indenting-software&intent=demo",
+    status: "Live",
+    featured: true,
+    popular: true,
+    accentColor: "#1B4C40",
+    seoTitle:
+      "Indenting Software — Indent Management Software with Payroll Mobile App | Uddokta Soft",
+    seoDescription:
+      "Complete Indenting & L/C Management System with T/T & L/C trackers, shipments, commissions, inventory, and an integrated HRM & Payroll mobile app.",
+    ogImage: "/products/indenting-software.png",
+  },
+
+  {
+    id: "prod-masm",
+    name: "MASM",
+    slug: "masm",
+    tagline: "Password-less Multi Account Sharing Platform.",
+    shortDescription:
+      "Enterprise multi-account sharing and subscription platform featuring AES-256 encrypted credential pools, live 120s session telemetry, expiring cookie monitors, and a companion browser extension.",
+    fullDescription:
+      "MASM lets teams, agencies, and subscription platforms share managed SaaS accounts securely without exposing raw passwords. Manage service catalogs, encrypted credential pools (AES-256), concurrent live sessions with 120-second heartbeat monitoring, subscription plans, and automated marketing campaigns from a modern command center.",
+    problemsSolved: [
+      "Sharing raw passwords across team members or subscribers with zero revocation control",
+      "Session collisions and unexpected cookie/token expirations breaking user access",
+      "Manual subscription tracking, revenue calculation, and user lock enforcement",
+    ],
+    category: "SaaS Applications",
+    tags: ["Password-Less Access", "AES-256 Pools", "Browser Extension", "Subscriptions"],
+    logo: "/logos/uddokta-soft-compact.png",
+    thumbnail: "/products/masm.png",
+    heroImage: "/products/masm.png",
+    screenshots: [
+      {
+        id: "masm-dash",
+        title: "MASM Command Center & Analytics",
+        caption:
+          "Monitor pending approvals, expiring cookies, queue runtime, AES-256 credential pools, live sessions, and revenue analytics.",
+        category: "Dashboard",
+        image: "/products/masm.png",
+      },
+    ],
+    features: [
+      {
+        icon: "KeyRound",
+        title: "Password-Less Credential Injection",
+        description:
+          "Grant one-click access through a secure browser extension without ever revealing raw passwords.",
+      },
+      {
+        icon: "ShieldCheck",
+        title: "AES-256 Encrypted Account Pools",
+        description:
+          "Store and rotate shared service cookies and credentials inside encrypted pools with automatic load distribution.",
+      },
+      {
+        icon: "Activity",
+        title: "120s Pulse & Live Session Control",
+        description:
+          "Monitor active sessions, concurrency limits, pending user approvals, and instant user lock actions.",
+      },
+      {
+        icon: "AlertCircle",
+        title: "Expiring Cookie Health Alerts",
+        description:
+          "Surface cookies expiring within 3 days before subscribers experience interruptions.",
+      },
+      {
+        icon: "CreditCard",
+        title: "Subscriptions & Revenue Analytics",
+        description:
+          "Manage active plans, renewals, monthly revenue, expenses, and net profit metrics in real time.",
+      },
+      {
+        icon: "Megaphone",
+        title: "Built-In Contacts & Campaigns",
+        description:
+          "Run onboarding updates and renewal campaigns directly to active contacts from the Marketing module.",
+      },
+    ],
+    modules: [
+      {
+        name: "Account Pools & Security",
+        summary: "Encrypted storage and rotation for shared SaaS services.",
+        capabilities: [
+          "AES-256 encrypted credential & cookie pools",
+          "3-day expiring cookie detection",
+          "Extension ZIP delivery & version tracking",
+        ],
+      },
+      {
+        name: "Sessions & Subscriptions",
+        summary: "Strict concurrency control and subscription lifecycle management.",
+        capabilities: [
+          "120-second live session heartbeat tracking",
+          "User approvals, locks & active plan limits",
+          "Queue health & cache telemetry",
+        ],
+      },
+      {
+        name: "Finance & Marketing",
+        summary: "Track platform revenue alongside customer outreach.",
+        capabilities: [
+          "Monthly revenue, yearly estimate & net profit KPIs",
+          "Contact lists & targeted campaigns",
+          "Custom public landing page integration",
+        ],
+      },
+    ],
+    benefits: [
+      {
+        metricLabel: "Zero Password Leaks",
+        title: "Access Without Revealing Credentials",
+        description:
+          "Users authenticate cleanly via the extension while passwords stay encrypted server-side.",
+      },
+      {
+        metricLabel: "Proactive Uptime",
+        title: "Early Cookie Expiry Monitoring",
+        description:
+          "Refresh credentials ahead of 3-day expiration warnings so client access stays uninterrupted.",
+      },
+      {
+        metricLabel: "Full Control",
+        title: "Real-Time Session & Plan Enforcement",
+        description:
+          "Revoke locks or rebalance credential pools immediately as demand scales.",
+      },
+    ],
+    howItWorks: [
+      {
+        step: "01",
+        title: "Add Services & Encrypted Pools",
+        description:
+          "Configure SaaS services and store session cookies inside AES-256 encrypted pools.",
+      },
+      {
+        step: "02",
+        title: "Assign Plans & Distribute Extension",
+        description:
+          "Approve subscribers, assign plan tiers, and share the packaged browser extension.",
+      },
+      {
+        step: "03",
+        title: "Monitor Live Sessions & Revenue",
+        description:
+          "Track 120s session pulses, expiring cookies, and subscription revenue from one dashboard.",
+      },
+    ],
+    securityHighlights: [
+      "AES-256 encryption at rest for stored credential & cookie pools",
+      "Password-less browser extension flow preventing plaintext credential exposure",
+      "120-second session pulse and instant user lock/revocation controls",
+    ],
+    technologies: ["Laravel", "PHP", "MySQL", "Redis", "Chrome Extension"],
+    integrations: [
+      {
+        name: "MASM Browser Extension",
+        category: "Browser Client",
+        description: "Packaged extension ZIP delivering seamless password-less login.",
+      },
+    ],
+    targetAudience: [
+      "Digital Agencies Sharing Tool Licenses",
+      "SaaS Group-Buy & Access Platforms",
+      "Enterprise Teams Managing Shared Accounts",
+    ],
+    faqs: [
+      {
+        question: "Do users ever see the underlying account passwords?",
+        answer:
+          "No. MASM keeps credentials inside AES-256 encrypted pools and authenticates authorized sessions through its companion browser extension.",
+      },
+      {
+        question: "How does MASM prevent session overload or expired logins?",
+        answer:
+          "It monitors active sessions on a 120-second pulse and flags cookies expiring within 3 days directly on the dashboard.",
+      },
+    ],
+    demoUrl: "/contact?product=masm&intent=demo",
+    status: "Live",
+    featured: true,
+    popular: false,
+    accentColor: "#B3E719",
+    seoTitle: "MASM — Password-less Multi Account Sharing Platform | Uddokta Soft",
+    seoDescription:
+      "Password-less Multi Account Sharing Platform with AES-256 encrypted pools, 120s session telemetry, subscription management, and browser extension.",
+    ogImage: "/products/masm.png",
+  },
+];
+
+export function getProductBySlug(slug: string): SoftwareProduct | undefined {
+  return products.find((product) => product.slug === slug);
+}
+
+export function getFeaturedProducts(): SoftwareProduct[] {
+  return products.filter((product) => product.featured);
+}
+
+export function getAllProductTags(): string[] {
+  const tagSet = new Set<string>();
+  for (const product of products) {
+    for (const tag of product.tags) {
+      tagSet.add(tag);
+    }
+  }
+  return Array.from(tagSet).sort();
+}

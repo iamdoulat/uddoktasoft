@@ -1,0 +1,112 @@
+import type { Metadata } from "next";
+import type { SoftwareProduct } from "@/types/product";
+
+export const SITE_CONFIG = {
+  name: "Uddokta Soft",
+  tagline: "Empowering Businesses, Elevating Success.",
+  description:
+    "Uddokta Soft designs and engineers intelligent business software, independent SaaS products, and custom enterprise platforms that simplify complex workflows and help organizations grow with confidence.",
+  url: "https://uddoktasoft.com",
+  email: "hello@uddoktasoft.com",
+  salesEmail: "sales@uddoktasoft.com",
+  phone: process.env.NEXT_PUBLIC_COMPANY_PHONE?.trim() || "",
+  location: "Dhaka, Bangladesh (Global Remote Engineering)",
+};
+
+export function createPageMetadata({
+  title,
+  description,
+  path = "/",
+  ogImage = "/logos/uddokta-soft-logo.png",
+}: {
+  title: string;
+  description: string;
+  path?: string;
+  ogImage?: string;
+}): Metadata {
+  const canonicalUrl = `${SITE_CONFIG.url}${path}`;
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonicalUrl,
+      siteName: SITE_CONFIG.name,
+      type: "website",
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage],
+    },
+  };
+}
+
+export function buildOrganizationJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITE_CONFIG.name,
+    url: SITE_CONFIG.url,
+    logo: `${SITE_CONFIG.url}/logos/uddokta-soft-logo.png`,
+    slogan: SITE_CONFIG.tagline,
+    description: SITE_CONFIG.description,
+    contactPoint: {
+      "@type": "ContactPoint",
+      email: SITE_CONFIG.email,
+      contactType: "customer support",
+    },
+  };
+}
+
+export function buildBreadcrumbJsonLd(
+  items: { name: string; url: string }[]
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: `${SITE_CONFIG.url}${item.url}`,
+    })),
+  };
+}
+
+export function buildProductJsonLd(product: SoftwareProduct) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: product.name,
+    applicationCategory: product.category,
+    operatingSystem: "Web, Cloud, Mobile",
+    description: product.shortDescription,
+    url: `${SITE_CONFIG.url}/products/${product.slug}`,
+    author: {
+      "@type": "Organization",
+      name: SITE_CONFIG.name,
+    },
+  };
+}
+
+/**
+ * Safely serializes JSON-LD for inline `<script type="application/ld+json">` tags
+ * by escaping `<` characters to prevent script breakout / XSS.
+ */
+export function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}

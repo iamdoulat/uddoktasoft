@@ -1,26 +1,146 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --bg-canvas: #f8faf9;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f1f5f3;
+  --bg-dark: #041410;
+  --bg-forest: #1b4c40;
+  --bg-forest-deep: #072019;
+
+  --accent-lime: #b3e719;
+  --accent-lime-hover: #a2d60d;
+  --accent-lime-soft: #eef8d0;
+  --accent-coral: #eaa79c;
+  --accent-coral-soft: #fdf2f0;
+
+  --text-primary: #091627;
+  --text-secondary: #4a5d58;
+  --text-muted: #647671;
+  --text-on-dark: #f4f8f6;
+
+  --border-subtle: #e2e8e5;
+  --border-forest: rgba(27, 76, 64, 0.14);
+
+  --shadow-soft: 0 10px 36px -12px rgba(9, 22, 39, 0.07);
+  --shadow-card: 0 18px 48px -18px rgba(9, 22, 39, 0.12);
+  --shadow-float: 0 26px 64px -20px rgba(9, 22, 39, 0.18);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #041410;
+  --bg-surface: #09221b;
+  --bg-surface-alt: #0d2b22;
+  --text-primary: #f4f8f6;
+  --text-secondary: #b5c9c2;
+  --text-muted: #88a49b;
+  --border-subtle: rgba(255, 255, 255, 0.11);
+  --border-forest: rgba(179, 231, 25, 0.22);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-alt: var(--bg-surface-alt);
+  --color-ink: var(--text-primary);
+  --color-forest: var(--bg-forest);
+  --color-forest-deep: var(--bg-forest-deep);
+  --color-lime-accent: var(--accent-lime);
+  --color-lime-soft: var(--accent-lime-soft);
+  --color-coral-accent: var(--accent-coral);
+  --color-coral-soft: var(--accent-coral-soft);
+  --color-muted-text: var(--text-muted);
+  --color-border-subtle: var(--border-subtle);
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-red-hat), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-red-hat), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  ::selection {
+    background-color: var(--accent-lime);
+    color: #041410;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.bg-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(27, 76, 64, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(27, 76, 64, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.bg-dark-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-scroll-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-scroll-reverse 38s linear infinite;
+}
+
+.marquee-pause:hover .animate-marquee,
+.marquee-pause:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-marquee-reverse {
+    animation: none;
+  }
 }
