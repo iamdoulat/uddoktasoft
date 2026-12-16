@@ -157,7 +157,7 @@ export function ContactInteractiveMap() {
               className="inline-flex items-center gap-1.5 rounded-xl bg-[#25D366] px-3 py-1.5 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1ebe5d]"
             >
               <WhatsAppIcon className="h-3.5 w-3.5" />
-              <span>WhatsApp: {SITE_CONFIG.whatsapp}</span>
+              <span>WhatsApp Support</span>
             </a>
 
             <a

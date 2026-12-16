@@ -21,7 +21,7 @@ import { createPageMetadata, SITE_CONFIG } from "@/lib/seo";
 export const metadata: Metadata = createPageMetadata({
   title: "Contact & Request a Demo | Uddokta Soft",
   description:
-    "Schedule a product demo, connect via WhatsApp (+8801851046320) or call (+880-9696-046320), or discuss a custom software project with Uddokta Soft.",
+    "Schedule a product demo, connect via WhatsApp or call (+880-9696-046320), or discuss a custom software project with Uddokta Soft.",
   path: "/contact",
 });
 
@@ -60,7 +60,7 @@ export default function ContactPage() {
                   className="group inline-flex items-center gap-2.5 rounded-full bg-[#25D366] px-5 py-3 text-xs sm:text-sm font-bold text-white shadow-[0_12px_28px_-10px_rgba(37,211,102,0.45)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:scale-[1.03] hover:bg-[#1ebe5d]"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
-                  <span>WhatsApp Support ({SITE_CONFIG.whatsapp})</span>
+                  <span>WhatsApp Support</span>
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
 
@@ -124,9 +124,6 @@ export default function ContactPage() {
                 <h2 className="mt-4 text-base font-bold text-[#091627] dark:text-white">
                   WhatsApp Support
                 </h2>
-                <p className="mt-1 font-mono text-sm font-bold text-[#1B4C40] dark:text-[#B3E719]">
-                  {SITE_CONFIG.whatsapp}
-                </p>
                 <p className="mt-1.5 text-xs leading-relaxed text-[#4A5D58] dark:text-[#B5C9C2]">
                   Instant messaging for product onboarding, live demo scheduling, and
                   support tickets.

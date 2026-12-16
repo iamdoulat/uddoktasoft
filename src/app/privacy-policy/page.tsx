@@ -122,10 +122,9 @@ export default function PrivacyPolicyPage() {
                 </li>
                 <li>
                   <strong className="text-[#091627] dark:text-white">Direct Messaging &amp; Voice Support:</strong>{" "}
-                  If you initiate a live chat through our Tawk.to widget, WhatsApp Business link (
-                  <span className="font-mono">{SITE_CONFIG.whatsapp}</span>), or studio hotline (
-                  <span className="font-mono">{SITE_CONFIG.phone}</span>), conversation details you share
-                  are used to support your request.
+                  If you initiate a live chat through our Tawk.to widget, WhatsApp Business link, or
+                  studio hotline (<span className="font-mono">{SITE_CONFIG.phone}</span>),
+                  conversation details you share are used to support your request.
                 </li>
                 <li>
                   <strong className="text-[#091627] dark:text-white">Technical &amp; Preference Storage:</strong>{" "}
@@ -217,8 +216,8 @@ export default function PrivacyPolicyPage() {
                 </li>
                 <li>
                   <strong className="text-[#091627] dark:text-white">WhatsApp Click-to-Chat:</strong>{" "}
-                  Clicking our WhatsApp support buttons opens an encrypted session on WhatsApp with{" "}
-                  <span className="font-mono">{SITE_CONFIG.whatsapp}</span>.
+                  Clicking our WhatsApp support links opens an encrypted session directly with our
+                  support team on WhatsApp.
                 </li>
               </ul>
             </article>
@@ -283,7 +282,7 @@ export default function PrivacyPolicyPage() {
                   className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-xs font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1ebe5d]"
                 >
                   <WhatsAppIcon className="h-3.5 w-3.5" />
-                  <span>WhatsApp: {SITE_CONFIG.whatsapp}</span>
+                  <span>WhatsApp Support</span>
                 </a>
                 <a
                   href={telHref}

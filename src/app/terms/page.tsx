@@ -250,7 +250,7 @@ export default function TermsPage() {
                   className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-xs font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1ebe5d]"
                 >
                   <WhatsAppIcon className="h-3.5 w-3.5" />
-                  <span>WhatsApp: {SITE_CONFIG.whatsapp}</span>
+                  <span>WhatsApp Support</span>
                 </a>
                 <a
                   href={telHref}
