@@ -34,14 +34,26 @@ const spaceMono = Space_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
+  applicationName: SITE_CONFIG.name,
   title: {
-    default: `${SITE_CONFIG.name} — Software Company & SaaS Product Platform`,
+    default: `${SITE_CONFIG.name} — POS, School & E-commerce Software Company`,
     template: `%s | ${SITE_CONFIG.name}`,
   },
-  description: SITE_CONFIG.description,
+  description: SITE_CONFIG.searchDescription,
+  // Explicit icon links. Google Search only supports raster favicons
+  // (BMP, GIF, ICO, PNG, JPEG, PPM, TIFF) — it ignores SVG icons — so the PNG
+  // entries are what make the logo show up next to a search result.
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "192x192" },
+      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [{ url: "/apple-icon", type: "image/png", sizes: "180x180" }],
+  },
   openGraph: {
     title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
-    description: SITE_CONFIG.description,
+    description: SITE_CONFIG.searchDescription,
     url: SITE_CONFIG.url,
     siteName: SITE_CONFIG.name,
     type: "website",
@@ -57,7 +69,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
-    description: SITE_CONFIG.description,
+    description: SITE_CONFIG.searchDescription,
   },
 };
 

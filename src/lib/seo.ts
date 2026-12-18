@@ -3,9 +3,15 @@ import type { SoftwareProduct } from "@/types/product";
 
 export const SITE_CONFIG = {
   name: "Uddokta Soft",
+  // Alternate names Google may use for the site name (most preferred first).
+  // Keep the lowercase domain last so Google falls back to it instead of guessing.
+  alternateNames: ["UddoktaSoft", "Uddokta Soft Ltd", "uddoktasoft.com"],
   tagline: "Empowering Businesses, Elevating Success.",
   description:
     "Uddokta Soft designs and engineers intelligent business software, independent SaaS products, and custom enterprise platforms that simplify complex workflows and help organizations grow with confidence.",
+  // Search-result snippet (kept under ~155 characters so Google doesn't truncate it).
+  searchDescription:
+    "Uddokta Soft builds POS, school & madrasha management, e-commerce, SMS and indent software — plus custom web apps and SaaS platforms for growing businesses.",
   url: "https://uddoktasoft.com",
   email: "sales@uddoktasoft.com",
   salesEmail: "sales@uddoktasoft.com",
@@ -62,15 +68,33 @@ export function buildOrganizationJsonLd() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: SITE_CONFIG.name,
+    alternateName: SITE_CONFIG.alternateNames,
     url: SITE_CONFIG.url,
     logo: `${SITE_CONFIG.url}/logos/uddokta-soft-logo.png`,
     slogan: SITE_CONFIG.tagline,
     description: SITE_CONFIG.description,
+    email: SITE_CONFIG.email,
     contactPoint: {
       "@type": "ContactPoint",
       email: SITE_CONFIG.email,
       contactType: "customer support",
     },
+  };
+}
+
+/**
+ * `WebSite` structured data for the home page. This is the primary signal Google
+ * uses to pick the site name shown above a search result; without it Google
+ * falls back to the domain name (e.g. "uddoktasoft.com").
+ * https://developers.google.com/search/docs/appearance/site-names
+ */
+export function buildWebSiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_CONFIG.name,
+    alternateName: SITE_CONFIG.alternateNames,
+    url: `${SITE_CONFIG.url}/`,
   };
 }
 
