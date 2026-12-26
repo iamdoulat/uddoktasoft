@@ -9,6 +9,7 @@ import { ThemeProvider } from "@/components/shared/ThemeProvider";
 import { InteractiveGridBackground } from "@/components/shared/InteractiveGridBackground";
 import { ScrollToTopButton } from "@/components/shared/ScrollToTopButton";
 import { TawkWidget } from "@/components/shared/TawkWidget";
+import { BipSmsWidget } from "@/components/shared/BipSmsWidget";
 import { buildOrganizationJsonLd, serializeJsonLd, SITE_CONFIG } from "@/lib/seo";
 
 const redHatDisplay = Red_Hat_Display({
@@ -107,6 +108,9 @@ export default function RootLayout({
             <TawkWidget
               propertyId={process.env.NEXT_PUBLIC_TAWK_PROPERTY_ID}
               widgetId={process.env.NEXT_PUBLIC_TAWK_WIDGET_ID}
+            />
+            <BipSmsWidget
+              widgetKey={process.env.NEXT_PUBLIC_BIPSMS_WIDGET_KEY}
             />
           </MotionProvider>
         </ThemeProvider>
