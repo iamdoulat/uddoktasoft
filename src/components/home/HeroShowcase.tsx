@@ -19,6 +19,7 @@ const heroShowcaseTabs = products;
 
 const tabShortNames: Record<string, string> = {
   "pos-software": "POS",
+  "google-voice-extension": "GV+",
 };
 
 interface HeroSlogan {
@@ -221,7 +222,7 @@ export function HeroSection() {
               <div className="flex items-center gap-2.5">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1B4C40] dark:text-[#B3E719]" />
                 <span className="text-xs font-semibold text-[#091627] dark:text-[#E2EFEA]">
-                  7 Independent SaaS Suites
+                  8 Independent SaaS Suites
                 </span>
               </div>
               <div className="flex items-center gap-2.5">

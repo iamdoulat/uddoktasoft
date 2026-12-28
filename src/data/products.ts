@@ -1368,6 +1368,257 @@ export const products: SoftwareProduct[] = [
       "Small to Medium Business Management with POS featuring inventory, sales & purchase, chart of accounts, bank & payments, import shipping, and cash flow analytics.",
     ogImage: "/products/pos-software.png",
   },
+
+  {
+    id: "prod-google-voice-plus",
+    name: "Google Voice Plus (GV+)",
+    slug: "google-voice-extension",
+    tagline: "Multi-Line Google Voice SMS, Bulk Campaigns, AI & Anti-Ban Extension.",
+    shortDescription:
+      "Powerful Chrome Manifest V3 extension for USA & Canada (+1 NANP) that manages multiple Google Voice numbers, unified inbox history, Quick SMS, bulk campaigns with dynamic variables & spintax, MMS media, AI writing & spam checking, templates, contacts, delivery logs, and Anti-Ban Shield.",
+    fullDescription:
+      "Google Voice Plus (GV+) v1.2.0 turns Chrome into a complete multi-line Google Voice outreach and messaging command center. Connect and route multiple Google Voice numbers with bound Gmail accounts inside dedicated extension browser windows, send instant 1-to-1 Quick SMS/MMS or multi-list bulk campaigns with dynamic variables and spintax, write and audit messages with AI Write SMS and AI Spam Check, and protect every line with the built-in Anti-Ban Shield and random sending engine.",
+    problemsSolved: [
+      "Juggling multiple Google Voice accounts, Chrome profiles, and browser tabs manually to send texts",
+      "Risking line restrictions from unthrottled bulk sending, repeated phrasing, or duplicate recipient numbers",
+      "Missing centralized contact lists, US/CA validation, templates, MMS media handling, and exportable SMS delivery logs",
+    ],
+    category: "Communication Platforms",
+    tags: ["Google Voice", "Chrome Extension", "Bulk SMS", "AI & Anti-Ban", "MMS Media"],
+    logo: "/logos/uddokta-soft-compact.png",
+    thumbnail: "/products/google-voice-extension.jpg",
+    heroImage: "/products/google-voice-extension.jpg",
+    screenshots: [
+      {
+        id: "gv-quick-sms",
+        title: "Quick SMS & MMS Composer",
+        caption:
+          "Send instant 1-to-1 texts via any connected GV line with AI Write SMS, AI Spam Check, Templates, dynamic variables, Spintax, Emoji, GSM-7 counter, and MMS media attachments (Images, Voice, Video).",
+        category: "Interface",
+        image: "/products/google-voice-extension.jpg",
+      },
+      {
+        id: "gv-campaign-studio",
+        title: "Campaign Studio & Anti-Ban Shield",
+        caption:
+          "Run multi-list, multi-GV bulk campaigns with Random GV or Round-Robin routing, contact shuffling, random delays (8–20s), mobile deduplication, and Anti-Ban Shield presets (Conservative, Balanced, Tune).",
+        category: "Module",
+        image: "/products/google-voice-campaign.jpg",
+      },
+      {
+        id: "gv-inbox",
+        title: "Inbox & GV History Import",
+        caption:
+          "Pull incoming SMS conversations and outgoing thread previews directly from Google Voice across 30, 90, or 365 days with filters (Received, All Imported, Unread, US/CA +1), search, and CSV export.",
+        category: "Interface",
+        image: "/products/google-voice-inbox.jpg",
+      },
+      {
+        id: "gv-contacts",
+        title: "Contacts & US/CA Auto-Detect",
+        caption:
+          "Manage multiple contact lists with CSV/JSON import & export, automatic USA/Canada detection, auto-remove non-US/CA numbers, auto-dedupe, and delivery status filtering (Sent OK, Failed, Rejected/Spam).",
+        category: "Module",
+        image: "/products/google-voice-contacts.jpg",
+      },
+      {
+        id: "gv-lines",
+        title: "Multi-GV Lines & Extension Browser Router",
+        caption:
+          "Auto-detect active Google Voice numbers, scan multi-account Chrome sessions (/u/0..4/), launch dedicated Extension GV Browser windows, verify live Gmail identity, and repair content-script bridges.",
+        category: "Module",
+        image: "/products/google-voice-lines.jpg",
+      },
+      {
+        id: "gv-logs",
+        title: "SMS History, Activity Logs & Backup",
+        caption:
+          "Audit every Quick SMS and Campaign message with Sent/Failed counts, filterable search, pagination, CSV export, and Manifest V3 / Schema v3 backup controls.",
+        category: "Dashboard",
+        image: "/products/google-voice-logs.jpg",
+      },
+    ],
+    features: [
+      {
+        icon: "Smartphone",
+        title: "Multi-GV Lines & Browser Router",
+        description:
+          "Connect multiple Google Voice numbers and Gmail accounts, scan multi-account sessions (/u/0..4/), launch dedicated Extension GV Browser windows, and verify live identity before sending.",
+      },
+      {
+        icon: "Send",
+        title: "Quick SMS & Bulk Campaign Studio",
+        description:
+          "Send instant 1-to-1 texts or multi-list bulk campaigns across multiple GV lines with Random GV or Round-Robin rotation, contact shuffling, and mobile deduplication.",
+      },
+      {
+        icon: "Sparkles",
+        title: "AI Write SMS & AI Spam Check",
+        description:
+          "Generate engaging outreach copy with AI Write SMS, run pre-send AI Spam Checks to flag risky wording, and save reusable SMS templates right inside the composer.",
+      },
+      {
+        icon: "ShieldCheck",
+        title: "Built-In Anti-Ban Shield",
+        description:
+          "Choose Conservative, Balanced, or custom Tune rules enforcing hourly caps per line, batch breaks every 10 SMS (60–150s), random delays (8–20s), 24h recipient cooldown, and auto-pause after 3 fails.",
+      },
+      {
+        icon: "Layers",
+        title: "Dynamic Variables, Spintax & MMS Media",
+        description:
+          "Personalize messages with {{first_name}}, {{last_name}}, {{mobile_no}}, {{company_name}}, {{email}}, {{profession}}, {{country}}, {Hi|Hello|Hey} spintax, emoji, GSM-7 counter, and Image/Voice/Video MMS.",
+      },
+      {
+        icon: "BarChart3",
+        title: "Inbox, Contacts & Activity Logs",
+        description:
+          "Import 30/90/365-day GV inbox threads, organize contact lists with CSV/JSON import-export and US/CA auto-validation, and track every Sent/Failed message with filterable CSV reports.",
+      },
+    ],
+    modules: [
+      {
+        name: "Quick SMS & MMS Composer",
+        summary: "Fast 1-to-1 texting workspace connected directly to any active Google Voice line.",
+        capabilities: [
+          "Send From GV Number selector with live daily quota (e.g. 0/25 today)",
+          "USA/Canada (+1) auto-format & contact search",
+          "AI Write SMS, AI Spam Check & reusable Templates",
+          "Dynamic variables, Spintax, Emoji, GSM-7 counter & Image/Voice/Video MMS",
+        ],
+      },
+      {
+        name: "Campaign Studio & Anti-Ban Shield",
+        summary: "Multi-list, multi-GV bulk outreach engine built for safer deliverability.",
+        capabilities: [
+          "Select single or multiple contact lists & sender GV numbers",
+          "Random GV / Round-Robin routing, Shuffle Contacts & Dedupe Mobiles",
+          "Configurable random sending delay (e.g. 8–20 sec between SMS)",
+          "Anti-Ban Shield: max/hr per line, batch breaks, 24h cooldown & auto-pause",
+        ],
+      },
+      {
+        name: "Inbox & History Import",
+        summary: "Centralized message thread viewer for incoming and historical GV conversations.",
+        capabilities: [
+          "Import 30 / 90 / 365 days of Google Voice history",
+          "Optional outgoing thread preview import",
+          "Filter by Received, All Imported, Unread, US/CA (+1) & date windows",
+          "Full-text search, pagination & CSV export",
+        ],
+      },
+      {
+        name: "Contacts, GV Lines & Delivery Logs",
+        summary: "Full operational control over audiences, Google sessions, and campaign reporting.",
+        capabilities: [
+          "Multiple contact lists with CSV / JSON import & export",
+          "US/CA Auto-Detect, Auto-Remove Non-US/CA & Auto-Dedupe",
+          "Delivery status filters (Sent OK, Failed, Rejected/Spam, Remove Failed)",
+          "Tab connectivity diagnostics, Reconnect Bridge & Schema v3 backup",
+        ],
+      },
+    ],
+    benefits: [
+      {
+        metricLabel: "Multi-Line Scale",
+        title: "One Extension, Multiple Google Voice Lines",
+        description:
+          "Manage, verify, and rotate multiple bound Gmail/GV numbers cleanly without manual profile switching or broken iframes.",
+      },
+      {
+        metricLabel: "Line Protection",
+        title: "Smarter Deliverability & Anti-Ban Controls",
+        description:
+          "Combine AI Spam Check, message spintax, random delays, batch breaks, 24h cooldowns, and auto-pause to safeguard every sender line.",
+      },
+      {
+        metricLabel: "Full Observability",
+        title: "Transparent Campaign & Delivery Auditing",
+        description:
+          "Track Sent vs. Failed counts per line and export contacts, imported inbox threads, or delivery logs to CSV in one click.",
+      },
+    ],
+    howItWorks: [
+      {
+        step: "01",
+        title: "Connect Google Voice Line(s)",
+        description:
+          "Install the Chrome MV3 extension, sign in via Google Auto-Detect or scan multi-account sessions (/u/0..4/), and launch the dedicated Extension GV Browser window.",
+      },
+      {
+        step: "02",
+        title: "Import Contacts & Prepare Templates",
+        description:
+          "Upload CSV/JSON contact lists with US/CA auto-detection and deduplication, then draft reusable SMS/MMS templates with AI Write SMS, variables, and spintax.",
+      },
+      {
+        step: "03",
+        title: "Send, Protect & Track Results",
+        description:
+          "Run 1-to-1 Quick SMS or Anti-Ban–protected multi-GV campaigns, import inbox replies, and export delivery activity logs anytime.",
+      },
+    ],
+    securityHighlights: [
+      "Chrome Manifest V3 extension architecture with local Schema v3 storage and backup",
+      "Dedicated Extension GV Browser window isolates Google sessions cleanly without iframe hacks",
+      "Live Gmail identity verification before sending, plus AI Spam Check and Anti-Ban auto-pause",
+    ],
+    technologies: ["Chrome MV3", "JavaScript", "Google Voice", "AI Assist", "Schema v3"],
+    integrations: [
+      {
+        name: "Google Voice (US/CA +1 NANP)",
+        category: "Messaging",
+        description: "Direct multi-line SMS, MMS, and 30/90/365-day inbox history sync.",
+      },
+      {
+        name: "CSV & JSON Data Pipelines",
+        category: "Contacts & Reports",
+        description: "Import and export contact lists, inbox threads, and delivery logs cleanly.",
+      },
+      {
+        name: "Optional Google OAuth2",
+        category: "Authentication",
+        description: "Optional Client ID configuration for seamless account detection.",
+      },
+    ],
+    targetAudience: [
+      "USA & Canada Sales & Outreach Teams",
+      "Local Service & Real Estate Operators",
+      "E-Commerce & Customer Follow-Up Desks",
+      "Agencies Managing Multiple GV Lines",
+    ],
+    faqs: [
+      {
+        question: "Can Google Voice Plus handle multiple Google Voice numbers at once?",
+        answer:
+          "Yes. GV Lines lets you auto-detect your primary account, scan multi-account Chrome sessions (/u/0..4/), connect additional Gmail accounts, or add GV numbers manually with dedicated Extension GV Browser windows.",
+      },
+      {
+        question: "How does the Anti-Ban Shield protect my numbers?",
+        answer:
+          "Campaign Studio includes Conservative, Balanced, and custom Tune presets with hourly send caps per line, batch breaks every 10 SMS (60–150s), random sending delays (8–20s), contact shuffling, deduplication, 24h recipient cooldown, and auto-pause after 3 consecutive failures.",
+      },
+      {
+        question: "Does it support MMS media, dynamic variables, and spintax?",
+        answer:
+          "Yes. Both Quick SMS and Campaign Studio support Images, Voice, and Video MMS attachments, reusable templates, emoji, GSM-7 character counting, spintax ({Hi|Hello|Hey}), and contact variables including {{first_name}}, {{last_name}}, {{mobile_no}}, {{company_name}}, {{email}}, {{profession}}, and {{country}}.",
+      },
+      {
+        question: "Which regions and browser platform are supported?",
+        answer:
+          "Google Voice Plus (GV+) v1.2.0 is built on Chrome Manifest V3 specifically for USA and Canada (+1 NANP) numbers with built-in auto-detection and cleanup for non-US/CA numbers.",
+      },
+    ],
+    demoUrl: "/contact?product=google-voice-extension&intent=demo",
+    status: "Live",
+    featured: true,
+    popular: true,
+    accentColor: "#B3E719",
+    seoTitle: "Google Voice Plus (GV+) — Multi-Line SMS, Campaign & Anti-Ban Extension | Uddokta Soft",
+    seoDescription:
+      "Manage multiple Google Voice numbers, unified inbox, Quick SMS/MMS, bulk campaigns with variables & spintax, AI Write SMS, AI Spam Check, contacts, logs, and Anti-Ban Shield.",
+    ogImage: "/products/google-voice-extension.jpg",
+  },
 ];
 
 export function getProductBySlug(slug: string): SoftwareProduct | undefined {
