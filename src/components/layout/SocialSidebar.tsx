@@ -1,10 +1,12 @@
 "use client";
 
+import { SITE_CONFIG } from "@/lib/seo";
+
 const socialItems = [
-  { label: "Facebook", href: "https://facebook.com" },
-  { label: "Instagram", href: "https://instagram.com" },
-  { label: "LinkedIn", href: "https://linkedin.com" },
-  { label: "X.com", href: "https://x.com" },
+  { label: "Facebook", href: SITE_CONFIG.social.facebook },
+  { label: "Instagram", href: SITE_CONFIG.social.instagram },
+  { label: "LinkedIn", href: SITE_CONFIG.social.linkedin },
+  { label: "X.com", href: SITE_CONFIG.social.x },
 ];
 
 export function SocialSidebar() {

@@ -19,6 +19,12 @@ export const SITE_CONFIG = {
   whatsapp: "+8801851046320",
   whatsappUrl: "https://wa.me/8801851046320",
   location: "Dhaka, Bangladesh (Global Remote Engineering)",
+  social: {
+    x: "https://x.com/myuddoktasoft",
+    facebook: "https://facebook.com/myuddoktasoft",
+    instagram: "https://www.instagram.com/myuddoktasoft",
+    linkedin: "https://linkedin.com/company/myuddoktasoft",
+  },
 };
 
 export function createPageMetadata({
@@ -74,6 +80,12 @@ export function buildOrganizationJsonLd() {
     slogan: SITE_CONFIG.tagline,
     description: SITE_CONFIG.description,
     email: SITE_CONFIG.email,
+    sameAs: [
+      SITE_CONFIG.social.facebook,
+      SITE_CONFIG.social.instagram,
+      SITE_CONFIG.social.linkedin,
+      SITE_CONFIG.social.x,
+    ],
     contactPoint: {
       "@type": "ContactPoint",
       email: SITE_CONFIG.email,
